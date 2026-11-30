@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Aperçu de l'image de partage — PixSeed</title>
+  </head>
+  <body>
+    <script type="module">
+      import React from 'react';
+      import { createRoot } from 'react-dom/client';
+      import Hero from '/src/sections/Hero/Hero.tsx';
+      import styles from '/src/sections/Hero/hero.module.scss';
+      import logo from '/src/assets/images/logos/pixseed-logo-full.webp';
+      import '/src/styles/main.scss';
+
+      // Le cadre interne conserve le viewport desktop, quelle que soit la fenêtre d’aperçu.
+      if (!location.search.includes('canvas')) {
+        document.body.style.cssText = 'margin:0;padding:24px;background:#292940;';
+        const frame = document.createElement('iframe');
+        frame.src = '?canvas';
+        frame.title = 'Composition de partage de 1200 par 630 pixels';
+        frame.style.cssText = 'display:block;width:1200px;max-width:none;height:630px;border:0;margin:auto;';
+        document.body.append(frame);
+      } else {
+        const sheet = document.createElement('style');
+        sheet.textContent = `
+          html, body { width:1200px; height:630px; margin:0; padding:0; overflow:hidden; scrollbar-gutter:auto; }
+          body { position:relative; }
+          .share-logo { position:absolute; top:32px; left:48px; width:190px; height:auto; z-index:5; }
+          .${styles.section} { width:1200px; height:630px; min-height:0; overflow:hidden; }
+          .${styles.hero} { padding-inline:48px; gap:24px; }
+          .${styles.content} { flex:none; width:560px; padding:72px 0 0; align-self:center; }
+          .${styles.presentation} { gap:20px; }
+          .${styles.identity} { font-size:108px; }
+          .${styles.title} { font-size:18px; letter-spacing:2px; }
+          .${styles.description} { max-width:530px; font-size:17px; line-height:1.55; }
+          .${styles.cta}, .${styles.socialMedia} { display:none; }
+          .${styles.avatar} { width:520px; padding:0; margin-top:0; }
+          .${styles.avatar} img { width:520px; max-width:none; max-height:none; scale:1.48; translate:-16px -52px; }
+          .${styles.codePanel} { width:410px; bottom:-82px; }
+          .${styles.codePanelContent} { font-size:11px; }
+          .${styles.section}::after {
+            content:''; position:absolute; bottom:14px; left:-1%; width:102%; height:3px;
+            background:linear-gradient(to right,#e174ff,#ff63b4,#e9ff7d); transform:rotate(-2deg);
+          }
+        `;
+        document.head.append(sheet);
+        const root = document.createElement('div');
+        document.body.append(root);
+        createRoot(root).render(React.createElement(React.Fragment, null,
+          React.createElement('img', { src:logo, alt:'PixSeed', className:'share-logo' }),
+          React.createElement(Hero)
+        ));
+      }
+    </script>
+  </body>
+</html>

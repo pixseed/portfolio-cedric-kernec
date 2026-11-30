@@ -176,6 +176,8 @@ export default function Skills() {
               <img
                 src={selectedDomain.illustration}
                 alt=""
+                width={1536}
+                height={1024}
                 aria-hidden="true"
                 className={styles.domainIllustration}
               />

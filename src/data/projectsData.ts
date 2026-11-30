@@ -9,13 +9,13 @@ import {
 import { technologies } from "./technologiesData";
 import type { Project } from "../types/projects";
 
-import laSocketterieIllustration from "../assets/images/projects/la-socketterie/la-socketterie-main.png";
+import laSocketterieIllustration from "../assets/images/projects/la-socketterie/la-socketterie-main.webp";
 import laSocketterieGantt from "../assets/images/projects/la-socketterie/la-socketterie-gantt.png";
-import trouveTonArtisanIllustration from "../assets/images/projects/trouve-ton-artisan/trouve-ton-artisan-main.png";
-import apiRussellIllustration from "../assets/images/projects/russell/russell-main.png";
-import tifosiIllustration from "../assets/images/projects/tifosi/tifosi-main.png";
-import porfolioReactIllustration from "../assets/images/projects/portfolio-react/porfolio-react-main.png";
-import touchePasAuKlaxonIllustration from "../assets/images/projects/touche-pas-au-klaxon/touche-pas-au-klaxon-main.png";
+import trouveTonArtisanIllustration from "../assets/images/projects/trouve-ton-artisan/trouve-ton-artisan-main.webp";
+import apiRussellIllustration from "../assets/images/projects/russell/russell-main.webp";
+import tifosiIllustration from "../assets/images/projects/tifosi/tifosi-main.webp";
+import porfolioReactIllustration from "../assets/images/projects/portfolio-react/porfolio-react-main.webp";
+import touchePasAuKlaxonIllustration from "../assets/images/projects/touche-pas-au-klaxon/touche-pas-au-klaxon-main.webp";
 
 /**
  * Projets présentés dans le portfolio.
@@ -32,11 +32,15 @@ export const projects: Array<Project> = [
     title: "La Socketterie",
     illustration: {
       src: laSocketterieIllustration,
+      width: 1672,
+      height: 941,
       alt: "Planification de La Socketterie dans GitHub Projects : diagramme de Gantt, backlog et tableau Kanban par responsable.",
     },
     images: [
       {
         src: laSocketterieGantt,
+        width: 1912,
+        height: 926,
         alt: "Diagramme de Gantt de La Socketterie dans GitHub Projects, avec les tâches d'analyse des besoins et de préparation du développement.",
       },
     ],
@@ -146,6 +150,8 @@ export const projects: Array<Project> = [
     ],
     illustration: {
       src: trouveTonArtisanIllustration,
+      width: 1672,
+      height: 941,
       alt: "Trouve ton artisan sur ordinateur, tablette et mobile : liste des artisans, sélection des mieux notés et fiche d'une chocolaterie.",
     },
     links: [
@@ -221,6 +227,8 @@ export const projects: Array<Project> = [
     ],
     illustration: {
       src: apiRussellIllustration,
+      width: 1536,
+      height: 1024,
       alt: "Interface du port de plaisance Russell : tableau de bord, liste des réservations et documentation de l'API dans Swagger.",
     },
     links: [
@@ -275,6 +283,8 @@ export const projects: Array<Project> = [
     technologies: [technologies.sql, technologies.mySql],
     illustration: {
       src: tifosiIllustration,
+      width: 1672,
+      height: 941,
       alt: "Schéma relationnel de Tifosi reliant produits, menus et clients, accompagné d'une requête SQL recherchant les ingrédients d'une focaccia.",
     },
     links: [
@@ -339,6 +349,8 @@ export const projects: Array<Project> = [
     ],
     illustration: {
       src: porfolioReactIllustration,
+      width: 1672,
+      height: 941,
       alt: "Portfolio de John Doe sur ordinateur, tablette et mobile : accueil avec compétences, galerie de réalisations et formulaire de contact.",
     },
     links: [
@@ -405,6 +417,8 @@ export const projects: Array<Project> = [
     ],
     illustration: {
       src: touchePasAuKlaxonIllustration,
+      width: 1672,
+      height: 941,
       alt: "Interfaces de Touche pas au klaxon : formulaire de création d'un trajet, connexion et tableau des trajets proposés.",
     },
     links: [

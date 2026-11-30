@@ -166,6 +166,8 @@ export default function Lightbox({
             key={`${activeIndex}-${activeImage.src}`}
             src={activeImage.src}
             alt={activeImage.alt}
+            width={activeImage.width}
+            height={activeImage.height}
             draggable={false}
             data-direction={navigationDirection}
             className={styles.swipeImage}

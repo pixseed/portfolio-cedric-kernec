@@ -22,6 +22,8 @@ export default function Contact() {
               className={styles.mascot}
               src={mascot}
               alt=""
+              width={1312}
+              height={1199}
               loading="lazy"
               draggable={false}
             />

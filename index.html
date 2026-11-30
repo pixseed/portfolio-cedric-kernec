@@ -1,14 +1,72 @@
 <!doctype html>
 <html lang="fr">
   <head>
+    <!-- Configuration du document -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+    <!-- Charge en priorité la mascotte nécessaire au premier affichage -->
+    <link
+      rel="preload"
+      as="image"
+      href="/src/assets/images/mascot/hero-mascot.webp"
+      imagesrcset="/src/assets/images/mascot/hero-mascot-mobile.webp 900w, /src/assets/images/mascot/hero-mascot.webp 1536w"
+      imagesizes="(min-width: 1024px) 960px, (min-width: 560px) 624px, min(546px, 130vw)"
+      fetchpriority="high"
+    />
+
+    <!-- Référencement : titre, description et URL canonique -->
     <title>Cédric Kernec ─ Développeur Web & Web Mobile</title>
     <meta
       name="description"
       content="Découvrez le portfolio de Cédric Kernec, développeur web et web mobile : projets, compétences et parcours."
     />
+    <link rel="canonical" href="https://cedric-kernec.vercel.app/" />
+
+    <!-- Partage : Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="PixSeed — Cédric Kernec" />
+    <meta property="og:url" content="https://cedric-kernec.vercel.app/" />
+    <meta
+      property="og:title"
+      content="Cédric Kernec — Développeur web et web mobile"
+    />
+    <meta
+      property="og:description"
+      content="Découvrez mes projets, mes compétences et mon parcours de développeur web et web mobile."
+    />
+    <meta
+      property="og:image"
+      content="https://cedric-kernec.vercel.app/og-portfolio.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Cédric Kernec, développeur web et web mobile — PixSeed"
+    />
+
+    <!-- Partage : Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Cédric Kernec — Développeur web et web mobile"
+    />
+    <meta
+      name="twitter:description"
+      content="Découvrez mes projets, mes compétences et mon parcours de développeur web et web mobile."
+    />
+    <meta
+      name="twitter:image"
+      content="https://cedric-kernec.vercel.app/og-portfolio.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Cédric Kernec, développeur web et web mobile — PixSeed"
+    />
   </head>
+
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
