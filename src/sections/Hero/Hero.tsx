@@ -9,6 +9,7 @@ import ActionLink from "../../components/ActionLink/ActionLink";
 import SocialLink from "../../components/SocialLink/SocialLink";
 
 import avatar from "../../assets/images/mascot/hero-mascot.webp";
+import avatarMobile from "../../assets/images/mascot/hero-mascot-mobile.webp";
 
 import styles from "./hero.module.scss";
 
@@ -59,7 +60,15 @@ export default function Hero() {
         </div>
 
         <div className={styles.avatar} data-intro-layer="hero-avatar">
-          <img src={avatar} alt="" />
+          <img
+            src={avatar}
+            srcSet={`${avatarMobile} 900w, ${avatar} 1536w`}
+            sizes="(min-width: 1024px) 960px, (min-width: 560px) 624px, min(546px, 130vw)"
+            alt=""
+            width={1536}
+            height={1024}
+            fetchPriority="high"
+          />
 
           <figure className={styles.codePanel}>
             <figcaption className={styles.codePanelTitle}>

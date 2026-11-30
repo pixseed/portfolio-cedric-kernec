@@ -72,6 +72,8 @@ export default function ProjectCard(props: ProjectCardProps) {
           <ImageWithFallback
             src={project.illustration.src}
             alt={project.illustration.alt}
+            width={project.illustration.width}
+            height={project.illustration.height}
           />
         </div>
 

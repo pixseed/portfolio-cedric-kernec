@@ -47,18 +47,15 @@
             }
 
             position: fixed;
-            position-anchor: var(--card-anchor);
-
             inset: auto;
             margin: 0;
 
-            left: anchor(center);
-            translate: -50% - #{vars.$spacing-2};
-
-            bottom: anchor(var(--technologies-anchor) top);
+            top: 50%;
+            left: 50%;
+            translate: -50% -50%;
 
             width: max-content;
-            max-width: min(anchor-size(width),calc(100vw - 2rem));
+            max-width: calc(100vw - 2rem);
             height: fit-content;
             max-height: calc(100dvh - 2rem);
             overflow-y: auto;
@@ -70,6 +67,19 @@
             border-radius: vars.$radius-lg;
 
             box-shadow: 0 6px 6px vars.$neutral-800;
+
+            // Place le panneau près du bouton lorsque l’ancrage est disponible.
+            @supports (position-anchor: --card-anchor) and
+                (left: anchor(center)) and (width: anchor-size(width)) {
+                position-anchor: var(--card-anchor);
+
+                top: auto;
+                left: anchor(center);
+                bottom: anchor(var(--technologies-anchor) top);
+                translate: -50% -#{vars.$spacing-2};
+
+                max-width: min(anchor-size(width), calc(100vw - 2rem));
+            }
         }
     }
 
@@ -103,7 +113,8 @@
             border-radius: inherit;
             opacity: 0;
 
-            transition: opacity vars.$transition-duration-fast vars.$transition-easing-default;
+            transition: opacity vars.$transition-duration-fast
+                vars.$transition-easing-default;
         }
     }
 }

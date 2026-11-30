@@ -29,7 +29,13 @@ export default function Footer() {
         {/* Identité et actions principales */}
         <div className={styles.main}>
           <div className={styles.identity}>
-            <img className={styles.logo} src={logo} alt="PixSeed" />
+            <img
+              className={styles.logo}
+              src={logo}
+              alt="PixSeed"
+              width={450}
+              height={150}
+            />
             <p className={styles.name}>Cédric Kernec</p>
             <p className={styles.profession}>Développeur web & web mobile</p>
           </div>

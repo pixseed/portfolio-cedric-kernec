@@ -85,6 +85,8 @@ export default function ProjectImageGallery({
                     <ImageWithFallback
                       src={image.src}
                       alt={image.alt}
+                      width={image.width}
+                      height={image.height}
                       draggable={false}
                     />
                   </button>
@@ -133,7 +135,13 @@ export default function ProjectImageGallery({
                 aria-label={`Afficher l'image ${index + 1} sur ${images.length}`}
                 aria-pressed={index === activeIndex}
               >
-                <ImageWithFallback src={image.src} alt="" draggable={false} />
+                <ImageWithFallback
+                  src={image.src}
+                  alt=""
+                  width={image.width}
+                  height={image.height}
+                  draggable={false}
+                />
               </button>
             ))}
           </div>

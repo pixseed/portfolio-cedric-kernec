@@ -260,7 +260,6 @@
     .codePanel {
         position: absolute;
         left: 50%;
-        translate: -50% 0;
         bottom: -3.5rem;
 
         display: block;
@@ -272,7 +271,7 @@
             $border-color: vars.$neutral-500
         );
 
-        transform: perspective(700px) rotateY(-12deg) rotateX(6deg)
+        transform: translateX(-50%) perspective(700px) rotateY(-12deg) rotateX(6deg)
             rotateZ(-2deg);
         box-shadow:
             0 14px 50px rgba(vars.$neutral-950, 0.9),
