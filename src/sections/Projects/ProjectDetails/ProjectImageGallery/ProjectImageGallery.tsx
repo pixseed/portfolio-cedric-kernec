@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import Lightbox from "../../../../components/Lightbox/Lightbox";
@@ -41,6 +41,9 @@ export default function ProjectImageGallery({
   const activeIndex = useEmblaSelectedIndex(emblaApi);
   const activeImageButtonRef = useRef<HTMLButtonElement>(null);
 
+  const thumbnailsRef = useRef<HTMLDivElement>(null);
+  const activeThumbnailRef = useRef<HTMLButtonElement>(null);
+
   // ===============================================================
   // Derived Data
   // ===============================================================
@@ -54,6 +57,42 @@ export default function ProjectImageGallery({
       activeImageButtonRef.current?.focus({ preventScroll: true });
     });
   }
+
+  // ===============================================================
+  // Effects
+  // ===============================================================
+
+  useEffect(() => {
+    const container = thumbnailsRef.current;
+    const thumbnail = activeThumbnailRef.current;
+
+    if (!container || !thumbnail) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const thumbnailRect = thumbnail.getBoundingClientRect();
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    container.scrollTo({
+      left:
+        container.scrollLeft +
+        thumbnailRect.left -
+        containerRect.left -
+        container.clientLeft +
+        thumbnailRect.width / 2 -
+        container.clientWidth / 2,
+      top:
+        container.scrollTop +
+        thumbnailRect.top -
+        containerRect.top -
+        container.clientTop +
+        thumbnailRect.height / 2 -
+        container.clientHeight / 2,
+      behavior: prefersReducedMotion ? "instant" : "smooth",
+    });
+  }, [activeIndex])
 
   // ===============================================================
   // Return
@@ -123,10 +162,11 @@ export default function ProjectImageGallery({
 
         {/* Vignettes */}
         {images.length > 1 && (
-          <div className={styles.thumbnails}>
+          <div ref={thumbnailsRef} className={styles.thumbnails}>
             {images.map((image, index) => (
               <button
                 key={`${image.src}-${index}`}
+                ref={index === activeIndex ? activeThumbnailRef : null}
                 type="button"
                 className={`${styles.thumbnail} ${
                   index === activeIndex ? styles.active : ""
