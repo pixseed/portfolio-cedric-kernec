@@ -1,6 +1,6 @@
 import {
   ArrowSquareOutIcon,
-  BookOpenIcon,
+  FilePdfIcon,
   FigmaLogoIcon,
   GithubLogoIcon,
   KanbanIcon,
@@ -11,11 +11,40 @@ import type { Project } from "../types/projects";
 
 import laSocketterieIllustration from "../assets/images/projects/la-socketterie/la-socketterie-main.webp";
 import laSocketterieGantt from "../assets/images/projects/la-socketterie/la-socketterie-gantt.png";
+import laSocketterieBacklog from "../assets/images/projects/la-socketterie/la-socketterie-backlog.png";
+import laSocketterieKanban from "../assets/images/projects/la-socketterie/la-socketterie-kanban.png";
+import laSocketterieKanbanByAssignee from "../assets/images/projects/la-socketterie/la-socketterie-kanban-by-assignee.png";
 import trouveTonArtisanIllustration from "../assets/images/projects/trouve-ton-artisan/trouve-ton-artisan-main.webp";
-import apiRussellIllustration from "../assets/images/projects/russell/russell-main.webp";
+import artisanHome from "../assets/images/projects/trouve-ton-artisan/trouve-ton-artisan-home.png";
+import artisanCategoriesMenu from "../assets/images/projects/trouve-ton-artisan/trouve-ton-artisan-categories-menu.png";
+import artisanList from "../assets/images/projects/trouve-ton-artisan/trouve-ton-artisan-artisan-list.png";
+import artisanDetails from "../assets/images/projects/trouve-ton-artisan/trouve-ton-artisan-artisan-details.png";
+import apiRussellIllustration from "../assets/images/projects/russell/russell-main.png";
+import apiRussellAuth from "../assets/images/projects/russell/russell-auth.png";
+import apiRussellDashboard from "../assets/images/projects/russell/russell-dashboard-admin.png";
+import apiRussellReservations from "../assets/images/projects/russell/russell-reservation-management.png";
+import apiRussellSwagger from "../assets/images/projects/russell/russell-swagger.png";
 import tifosiIllustration from "../assets/images/projects/tifosi/tifosi-main.webp";
+import tifosiEerDiagram from "../assets/images/projects/tifosi/tifosi-eer-diagram.png";
+import tifosiJoinQuery from "../assets/images/projects/tifosi/tifosi-join-query.png";
+import tifosiAggregationQuery from "../assets/images/projects/tifosi/tifosi-aggregation-query.png";
 import porfolioReactIllustration from "../assets/images/projects/portfolio-react/porfolio-react-main.webp";
+import portfolioReactHome from "../assets/images/projects/portfolio-react/portfolio-react-home-desktop.png";
+import portfolioReactServices from "../assets/images/projects/portfolio-react/portfolio-react-services-desktop.png";
+import portfolioReactProjects from "../assets/images/projects/portfolio-react/portfolio-react-portfolio-desktop.png";
+import portfolioReactContact from "../assets/images/projects/portfolio-react/portfolio-react-contact-desktop.png";
+import portfolioReactLegalNotice from "../assets/images/projects/portfolio-react/portfolio-react-mentions-legales-desktop.png";
 import touchePasAuKlaxonIllustration from "../assets/images/projects/touche-pas-au-klaxon/touche-pas-au-klaxon-main.webp";
+import klaxonMcd from "../assets/images/projects/touche-pas-au-klaxon/touche-pas-au-klaxon-MCD.jpg";
+import klaxonMld from "../assets/images/projects/touche-pas-au-klaxon/touche-pas-au-klaxon-MLD.png";
+import klaxonLogin from "../assets/images/projects/touche-pas-au-klaxon/touche-pas-au-klaxon-login.png";
+import klaxonUserHome from "../assets/images/projects/touche-pas-au-klaxon/touche-pas-au-klaxon-user-home.png";
+import klaxonTripDetails from "../assets/images/projects/touche-pas-au-klaxon/touche-pas-au-klaxon-trip-details.png";
+import klaxonTripCreate from "../assets/images/projects/touche-pas-au-klaxon/touche-pas-au-klaxon-trip-create.png";
+import klaxonAdminDashboard from "../assets/images/projects/touche-pas-au-klaxon/touche-pas-au-klaxon-admin-dashboard.png";
+import klaxonAdminTrips from "../assets/images/projects/touche-pas-au-klaxon/touche-pas-au-klaxon-admin-trips.png";
+import klaxonAdminTripDelete from "../assets/images/projects/touche-pas-au-klaxon/touche-pas-au-klaxon-admin-trip-delete.png";
+import klaxonAdminAgencies from "../assets/images/projects/touche-pas-au-klaxon/touche-pas-au-klaxon-admin-agencies.png";
 
 /**
  * Projets présentés dans le portfolio.
@@ -38,9 +67,27 @@ export const projects: Array<Project> = [
     },
     images: [
       {
+        src: laSocketterieBacklog,
+        width: 1920,
+        height: 888,
+        alt: "Backlog de La Socketterie dans GitHub Projects : liste des Epics avec progression, codes WBS, statuts, phases, sprints et jalons.",
+      },
+      {
+        src: laSocketterieKanban,
+        width: 1920,
+        height: 888,
+        alt: "Tableau Kanban de La Socketterie dans GitHub Projects : tâches organisées par statut, avec regroupement par Epic et sélection des sprints.",
+      },
+      {
+        src: laSocketterieKanbanByAssignee,
+        width: 1920,
+        height: 888,
+        alt: "Kanban de La Socketterie regroupé par responsable : répartition des tâches, charges prévisionnelles, priorités et dates de réalisation.",
+      },
+      {
         src: laSocketterieGantt,
-        width: 1912,
-        height: 926,
+        width: 1920,
+        height: 888,
         alt: "Diagramme de Gantt de La Socketterie dans GitHub Projects, avec les tâches d'analyse des besoins et de préparation du développement.",
       },
     ],
@@ -96,6 +143,11 @@ export const projects: Array<Project> = [
         label: "Voir la planification",
         icon: KanbanIcon,
         link: "https://github.com/users/pixseed/projects/3/views/1",
+      },
+      {
+        label: "Consulter le dossier projet",
+        icon: FilePdfIcon,
+        link: "/documents/la-socketterie-project.pdf",
       },
     ],
   },
@@ -154,6 +206,32 @@ export const projects: Array<Project> = [
       height: 941,
       alt: "Trouve ton artisan sur ordinateur, tablette et mobile : liste des artisans, sélection des mieux notés et fiche d'une chocolaterie.",
     },
+    images: [
+      {
+        src: artisanHome,
+        width: 1920,
+        height: 966,
+        alt: "Accueil de Trouve ton artisan : étapes pour trouver un professionnel et sélection des trois artisans du mois avec notes, spécialités et villes.",
+      },
+      {
+        src: artisanCategoriesMenu,
+        width: 1920,
+        height: 966,
+        alt: "Menu des catégories ouvert dans Trouve ton artisan : Alimentation, Bâtiment, Fabrication et Services.",
+      },
+      {
+        src: artisanList,
+        width: 1920,
+        height: 966,
+        alt: "Liste des artisans avec recherche, filtres par catégorie et cartes présentant chaque professionnel, sa note, sa spécialité et sa ville.",
+      },
+      {
+        src: artisanDetails,
+        width: 1920,
+        height: 966,
+        alt: "Fiche d'Orville Salmons, chauffagiste à Evian : présentation, note, galerie de photos et formulaire de contact.",
+      },
+    ],
     links: [
       {
         label: "Voir le dépôt",
@@ -227,10 +305,36 @@ export const projects: Array<Project> = [
     ],
     illustration: {
       src: apiRussellIllustration,
-      width: 1536,
-      height: 1024,
+      width: 1672,
+      height: 941,
       alt: "Interface du port de plaisance Russell : tableau de bord, liste des réservations et documentation de l'API dans Swagger.",
     },
+    images: [
+      {
+        src: apiRussellAuth,
+        width: 1920,
+        height: 1080,
+        alt: "Page de connexion à l'interface de gestion du port Russell : photographie du port et formulaire avec champs e-mail et mot de passe.",
+      },
+      {
+        src: apiRussellDashboard,
+        width: 1920,
+        height: 1080,
+        alt: "Tableau de bord d'administration Russell : réservations en cours et à venir avec clients, bateaux, catways, dates et statuts.",
+      },
+      {
+        src: apiRussellReservations,
+        width: 1920,
+        height: 1080,
+        alt: "Gestion des réservations Russell : liste filtrable par catway, client ou bateau et dates, avec actions d'ajout, de consultation, de modification et de suppression.",
+      },
+      {
+        src: apiRussellSwagger,
+        width: 1920,
+        height: 1080,
+        alt: "Documentation Swagger de l'API Russell : endpoints d'authentification et de gestion des utilisateurs, avec indication des routes protégées.",
+      },
+    ],
     links: [
       {
         label: "Voir le dépôt",
@@ -238,9 +342,9 @@ export const projects: Array<Project> = [
         link: "https://github.com/pixseed/devoir-6-api-russell",
       },
       {
-        label: "Voir la documentation",
-        icon: BookOpenIcon,
-        link: "https://kernec-cedric-devoir-6-api-russell.onrender.com/api-docs",
+        label: "Voir le projet",
+        icon: ArrowSquareOutIcon,
+        link: "https://kernec-cedric-devoir-6-api-russell.onrender.com/",
       },
     ],
   },
@@ -287,6 +391,26 @@ export const projects: Array<Project> = [
       height: 941,
       alt: "Schéma relationnel de Tifosi reliant produits, menus et clients, accompagné d'une requête SQL recherchant les ingrédients d'une focaccia.",
     },
+    images: [
+      {
+        src: tifosiEerDiagram,
+        width: 1804,
+        height: 425,
+        alt: "Diagramme EER de Tifosi : neuf tables et leurs relations reliant les ingrédients aux focaccias, les marques aux boissons et les menus aux achats des clients.",
+      },
+      {
+        src: tifosiJoinQuery,
+        width: 1325,
+        height: 745,
+        alt: "Requête SQL avec jointures entre les tables focaccia, comprend et ingredient, affichant les sept ingrédients de la Raclaccia dans MySQL Workbench.",
+      },
+      {
+        src: tifosiAggregationQuery,
+        width: 1325,
+        height: 745,
+        alt: "Requête SQL avec COUNT et GROUP BY dans MySQL Workbench, affichant le nombre d'ingrédients pour chacune des huit focaccias.",
+      },
+    ],
     links: [
       {
         label: "Voir le dépôt",
@@ -353,6 +477,38 @@ export const projects: Array<Project> = [
       height: 941,
       alt: "Portfolio de John Doe sur ordinateur, tablette et mobile : accueil avec compétences, galerie de réalisations et formulaire de contact.",
     },
+    images: [
+      {
+        src: portfolioReactHome,
+        width: 1920,
+        height: 2282,
+        alt: "Page d'accueil du Portfolio React de John Doe : présentation du développeur, section À propos et barres de compétences.",
+      },
+      {
+        src: portfolioReactServices,
+        width: 1920,
+        height: 1438,
+        alt: "Page Services du Portfolio React : trois cartes présentant l'UX design, le développement web et le référencement naturel.",
+      },
+      {
+        src: portfolioReactProjects,
+        width: 1920,
+        height: 2237,
+        alt: "Page Portfolio du Portfolio React : grille de six réalisations avec illustrations, descriptions, technologies et liens vers les sites.",
+      },
+      {
+        src: portfolioReactContact,
+        width: 1920,
+        height: 1528,
+        alt: "Page Contact du Portfolio React : formulaire de contact, coordonnées de John Doe et carte de localisation à Lyon.",
+      },
+      {
+        src: portfolioReactLegalNotice,
+        width: 1920,
+        height: 1121,
+        alt: "Page Mentions légales du Portfolio React : accordéon avec les rubriques Éditeur du site, Hébergeur et Crédits.",
+      },
+    ],
     links: [
       {
         label: "Voir le dépôt",
@@ -421,6 +577,68 @@ export const projects: Array<Project> = [
       height: 941,
       alt: "Interfaces de Touche pas au klaxon : formulaire de création d'un trajet, connexion et tableau des trajets proposés.",
     },
+    images: [
+      {
+        src: klaxonMcd,
+        width: 1002,
+        height: 410,
+        alt: "Modèle conceptuel de données de Touche pas au klaxon : utilisateurs, trajets et agences, avec associations et cardinalités.",
+      },
+      {
+        src: klaxonMld,
+        width: 730,
+        height: 513,
+        alt: "Modèle relationnel de Touche pas au klaxon : tables users, trips et agencies, avec clés et relations entre conducteur, trajet et agences de départ et d'arrivée.",
+      },
+      {
+        src: klaxonLogin,
+        width: 1920,
+        height: 968,
+        alt: "Page de connexion de Touche pas au klaxon avec champs adresse e-mail et mot de passe.",
+      },
+      {
+        src: klaxonUserHome,
+        width: 1920,
+        height: 969,
+        alt: "Accueil utilisateur : tableau des trajets proposés avec villes, dates, horaires, places disponibles et actions de consultation ou de gestion.",
+      },
+      {
+        src: klaxonTripDetails,
+        width: 1920,
+        height: 971,
+        alt: "Fenêtre de détails d'un trajet affichant le conducteur, ses coordonnées et le nombre total de places.",
+      },
+      {
+        src: klaxonTripCreate,
+        width: 1920,
+        height: 968,
+        alt: "Formulaire de création d'un trajet avec coordonnées de l'auteur, agences, dates et horaires de départ et d'arrivée, et nombre de places.",
+      },
+      {
+        src: klaxonAdminDashboard,
+        width: 1920,
+        height: 967,
+        alt: "Tableau de bord administrateur avec compteurs et accès à la gestion des utilisateurs, des trajets et des agences.",
+      },
+      {
+        src: klaxonAdminTrips,
+        width: 1920,
+        height: 969,
+        alt: "Gestion administrative des trajets : tableau avec statuts Terminé ou À venir et actions de consultation, de modification et de suppression.",
+      },
+      {
+        src: klaxonAdminTripDelete,
+        width: 1920,
+        height: 967,
+        alt: "Confirmation de suppression d'un trajet avec récapitulatif du conducteur et du parcours, avertissement et boutons Annuler et Supprimer.",
+      },
+      {
+        src: klaxonAdminAgencies,
+        width: 1921,
+        height: 968,
+        alt: "Gestion administrative des agences : liste des villes avec actions de modification et de suppression et bouton Ajouter une agence.",
+      },
+    ],
     links: [
       {
         label: "Voir le dépôt",
