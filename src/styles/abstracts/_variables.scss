@@ -31,6 +31,9 @@ $action-secondary: $secondary;
 $action-accent: $accent;
 $muted: $neutral-500;
 
+$status-success: $secondary;
+$status-error: $accent;
+
 // Gradients
 $gradient-primary: linear-gradient(to right, $primary, $secondary, $accent);
 

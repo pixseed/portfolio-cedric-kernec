@@ -1,12 +1,14 @@
-import styles from "./actionButton.module.scss";
+import type { MouseEventHandler } from "react";
 import type { Icon } from "@phosphor-icons/react";
+
+import styles from "./actionButton.module.scss";
 
 type ActionButtonProps = {
   label: string;
   leftIcon?: Icon;
   rightIcon?: Icon;
   variant?: "filled" | "outlined" | "muted";
-  onClick?: () => void;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
   ariaLabel?: string;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;

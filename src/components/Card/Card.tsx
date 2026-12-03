@@ -1,7 +1,9 @@
-import type { Icon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
+import type { Icon } from "@phosphor-icons/react";
 
-import styles from "./cards.module.scss";
+import type { Accent } from "../../types/ui";
+
+import styles from "./card.module.scss";
 
 type CardProps = {
   number?: string;
@@ -10,7 +12,8 @@ type CardProps = {
   description: string;
   variant?: "default" | "compact";
   iconPosition?: "top" | "inline" | "header";
-  accent?: "primary" | "secondary" | "accent";
+  /** Couleur de marque de la carte, sans notion de priorité de l'action. */
+  accent?: Accent;
   headingLevel?: 2 | 3 | 4 | 5 | 6;
 
   children?: ReactNode;
@@ -59,7 +62,7 @@ export default function Card({
           <Heading className={styles.cardTitle}>{title}</Heading>
         )}
 
-        <p className={styles.cardDescription}>{description}</p>
+        <p>{description}</p>
         {children}
       </div>
     </article>

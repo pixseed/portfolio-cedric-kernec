@@ -20,8 +20,8 @@ import {
   WrenchIcon,
 } from "@phosphor-icons/react";
 
-import type { SkillDomain } from "../types/skills";
 import { technologies } from "./technologiesData";
+import type { SkillDomain } from "../types/skills";
 
 import frontendIllustration from "../assets/images/skills/frontend-illustration.png";
 import backendIllustration from "../assets/images/skills/backend-illustration.png";
@@ -40,7 +40,7 @@ import deploymentIllustration from "../assets/images/skills/deployment-illustrat
  * Les technologies proviennent du référentiel technologiesData afin
  * de partager leur configuration avec les autres sections.
  */
-export const skillDomains: Array<SkillDomain> = [
+export const skillDomains: SkillDomain[] = [
   // Front-end
   {
     id: "frontend",

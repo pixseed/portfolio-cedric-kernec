@@ -37,59 +37,6 @@ $card-padding-bottom: vars.$spacing-12;
         background-color: var(--card-color);
     }
 
-    .cardNumber {
-        grid-area: number;
-        color: var(--card-color);
-    }
-
-    .cardIcon {
-        grid-area: icon;
-
-        width: vars.$icon-size-xxl;
-        height: vars.$icon-size-xxl;
-
-        padding: vars.$spacing-2;
-
-        color: var(--card-color);
-        background-color: color-mix(
-            in srgb,
-            var(--card-color) 15%,
-            transparent
-        );
-
-        border: vars.$border-width-default solid var(--card-color);
-        border-radius: vars.$radius-md;
-    }
-
-    .cardContent {
-        grid-area: content;
-
-        display: flex;
-        flex-direction: column;
-        gap: vars.$flow-element;
-    }
-
-    .cardHeading {
-        display: flex;
-        align-items: center;
-        gap: vars.$spacing-4;
-    }
-
-    .cardHeader {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: vars.$spacing-4;
-
-        .cardIcon {
-            flex-shrink: 0;
-        }
-    }
-
-    .cardEyebrow {
-        min-width: 0;
-    }
-
     &.compact {
         padding: vars.$spacing-4;
         gap: vars.$spacing-3;
@@ -129,6 +76,59 @@ $card-padding-bottom: vars.$spacing-12;
             font-size: 1.25rem;
         }
     }
+}
+
+.cardNumber {
+    grid-area: number;
+    color: var(--card-color);
+}
+
+.cardIcon {
+    grid-area: icon;
+
+    width: vars.$icon-size-xxl;
+    height: vars.$icon-size-xxl;
+
+    padding: vars.$spacing-2;
+
+    color: var(--card-color);
+    background-color: color-mix(
+        in srgb,
+        var(--card-color) 15%,
+        transparent
+    );
+
+    border: vars.$border-width-default solid var(--card-color);
+    border-radius: vars.$radius-md;
+}
+
+.cardContent {
+    grid-area: content;
+
+    display: flex;
+    flex-direction: column;
+    gap: vars.$flow-element;
+}
+
+.cardHeading {
+    display: flex;
+    align-items: center;
+    gap: vars.$spacing-4;
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: vars.$spacing-4;
+
+    .cardIcon {
+        flex-shrink: 0;
+    }
+}
+
+.cardEyebrow {
+    min-width: 0;
 }
 
 .primary {

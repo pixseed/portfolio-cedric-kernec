@@ -1,5 +1,3 @@
-import type { Icon } from "@phosphor-icons/react";
-
 import {
   HouseIcon,
   EnvelopeIcon,
@@ -7,9 +5,10 @@ import {
   PathIcon,
   FolderOpenIcon,
   CodeIcon,
+  type Icon,
 } from "@phosphor-icons/react";
 
-/*
+/**
  * Décrit la structure commune d'un lien de navigation.
  *
  * Les propriétés `tabletDropdown`, `tabletOptional` et `mobileDropdown`
@@ -25,7 +24,7 @@ export type NavigationItem = {
   icon: Icon;
 };
 
-/*
+/**
  * Source unique des données de navigation.
  *
  * Chaque entrée correspond à une section de la page dont l'attribut `id`

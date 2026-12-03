@@ -1,5 +1,6 @@
 import type { Icon } from "@phosphor-icons/react";
-import styles from './socialLink.module.scss';
+
+import styles from "./socialLink.module.scss";
 
 type SocialLinkBaseProps = {
   href: string;

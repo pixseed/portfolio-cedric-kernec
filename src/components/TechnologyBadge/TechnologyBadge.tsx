@@ -11,7 +11,7 @@ type TechnologyBadgeProps = {
 };
 
 // ===============================================================
-// Color utilities
+// Helpers
 // ===============================================================
 
 /**
@@ -31,7 +31,7 @@ export default function TechnologyBadge({
   technology,
   variant = "default",
 }: TechnologyBadgeProps) {
-  /**
+  /*
    * Couleur d’origine : Simple Icons en priorité, sinon couleur personnalisée.
    * Elle fournit notamment le fond du bloc d’icône du badge normal.
    */
@@ -40,7 +40,7 @@ export default function TechnologyBadge({
   // Le compact utilise displayColor si renseignée, sinon la couleur d’origine.
   const compactColor = technology.displayColor ?? technologyColor;
 
-  /**
+  /*
    * Objet transmis à l’attribut style de React, puis utilisé par le SCSS.
    * CSSProperties décrit les styles standards. L’intersection (&) avec Record
    * autorise aussi des propriétés nommées "--...", avec des valeurs de type string.
@@ -69,9 +69,10 @@ export default function TechnologyBadge({
   // ===============================================================
   // Return
   // ===============================================================
+
   return (
     <a
-      href={technology.link}
+      href={technology.href}
       target="_blank"
       rel="noopener noreferrer"
       className={`${styles.badge} ${styles[variant]}`}

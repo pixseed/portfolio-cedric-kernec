@@ -11,5 +11,5 @@ export type Technology = {
   /** Couleur alternative du variant compact : six caractères hexadécimaux, sans "#". */
   displayColor?: string;
   
-  link: string;
+  href: string;
 };

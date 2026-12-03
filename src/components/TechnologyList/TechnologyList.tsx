@@ -34,7 +34,7 @@ export default function TechnologyList({
   popoverAnchor,
 }: TechnologyListProps) {
   // ===============================================================
-  // State
+  // States
   // ===============================================================
 
   // Nombre de technologies principales actuellement affichées.
@@ -81,7 +81,7 @@ export default function TechnologyList({
     if (!container || !measurement || !trigger) return;
 
     // Empêche les recalculs asynchrones après le nettoyage de l'effet.
-    let isActive = true;
+    let isEffectActive = true;
 
     /**
      * Calcule le nombre maximal de badges pouvant tenir sur une ligne,
@@ -89,7 +89,7 @@ export default function TechnologyList({
      * supplémentaires doivent être masquées.
      */
     const updateVisibleCount = (availableWidth: number) => {
-      /**
+      /*
        * Récupère les badges présents dans la zone de mesure.
        *
        * - Array.from() convertit la collection HTML en tableau.
@@ -177,19 +177,19 @@ export default function TechnologyList({
     // Recalcule après le chargement initial des polices : leurs métriques
     // peuvent modifier la largeur des badges sans redimensionner le conteneur.
     document.fonts.ready.then(() => {
-      if (!isActive) return;
+      if (!isEffectActive) return;
 
       updateVisibleCount(container.clientWidth);
     });
 
     // Désactive les recalculs asynchrones et libère l'observateur.
     return () => {
-      isActive = false;
+      isEffectActive = false;
       observer.disconnect();
     };
   }, [featuredTechnologies, technologies]);
 
-  /**
+  /*
    * Ferme le popover lorsque le contexte  qui contient la liste devient inactif.
    */
   useEffect(() => {

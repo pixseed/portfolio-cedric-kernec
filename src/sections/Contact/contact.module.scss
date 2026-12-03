@@ -50,18 +50,6 @@
     list-style: none;
 }
 
-@keyframes contact-content-enter {
-    from {
-        opacity: 0;
-        translate: 0 1.5rem;
-    }
-
-    to {
-        opacity: 1;
-        translate: 0 0;
-    }
-}
-
 /* ==========================================
  * Styles Contact - DESKTOP
  * ========================================== */
@@ -101,7 +89,7 @@
     @supports (animation-timeline: view()) {
         .content {
             @include mixins.scroll-animation(
-                $name: contact-content-enter,
+                $name: global(content-enter),
                 $range: entry 0% cover 30%
             );
 

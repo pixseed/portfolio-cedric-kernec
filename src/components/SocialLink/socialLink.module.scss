@@ -1,7 +1,7 @@
 @use "../../styles/abstracts/variables" as vars;
 
 /* ==========================================
- * Styles du lien de réseau social
+ * Styles SocialLink
  * ========================================== */
 
 .socialLink {
@@ -12,15 +12,17 @@
     padding: vars.$spacing-2;
 
     svg {
-        width: 1.5rem;
-        height: 1.5rem;
+        width: vars.$icon-size-md;
+        height: vars.$icon-size-md;
     }
 
-    transition: 
+    transition:
         transform vars.$transition-duration-fast vars.$transition-easing-default,
-        border-color vars.$transition-duration-fast vars.$transition-easing-default,
+        border-color vars.$transition-duration-fast
+            vars.$transition-easing-default,
         color vars.$transition-duration-fast vars.$transition-easing-default,
-        background vars.$transition-duration-fast vars.$transition-easing-default;
+        background vars.$transition-duration-fast
+            vars.$transition-easing-default;
 
     &:hover {
         transform: scale(1.04);
@@ -30,7 +32,7 @@
     }
 
     &:active {
-        transform: scale(.98);
+        transform: scale(0.98);
         border-color: vars.$neutral-100;
     }
 }

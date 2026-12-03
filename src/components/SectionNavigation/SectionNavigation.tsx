@@ -12,7 +12,10 @@ export default function SectionNavigation({
   onNavigate,
 }: SectionNavigationProps) {
   return (
-    <nav className={styles.navigation} aria-label="Navigation rapide entre les sections">
+    <nav
+      className={styles.navigation}
+      aria-label="Navigation rapide entre les sections"
+    >
       <ul className={styles.list}>
         {navigationItems.map((item) => (
           <li key={item.id}>

@@ -1,4 +1,3 @@
-import { CaretDownIcon, CheckIcon, type Icon } from "@phosphor-icons/react";
 import {
   useEffect,
   useRef,
@@ -7,6 +6,8 @@ import {
   type FocusEvent,
   type KeyboardEvent,
 } from "react";
+import { CaretDownIcon, CheckIcon, type Icon } from "@phosphor-icons/react";
+
 import styles from "./dropdown.module.scss";
 
 type DropdownOption = {
@@ -17,7 +18,7 @@ type DropdownOption = {
 };
 
 type DropdownProps = {
-  options: Array<DropdownOption>;
+  options: DropdownOption[];
   value: string;
   onChange: (value: string) => void;
   label: string;
@@ -49,7 +50,7 @@ export default function Dropdown({
   // Constants
   // ===============================================================
 
-  const listBoxId = useId();
+  const listboxId = useId();
 
   // ===============================================================
   // States
@@ -224,7 +225,7 @@ export default function Dropdown({
     };
   }, [isOpen]);
 
-  /**
+  /*
    * Maintient l'option active visible à l'ouverture et pendant la navigation clavier.
    * Ajuste uniquement le défilement interne de la liste si nécessaire,
    * en préservant son padding supérieur et inférieur défini dans le SCSS.
@@ -270,12 +271,12 @@ export default function Dropdown({
         disabled={isDisabled}
         role="combobox"
         aria-expanded={isOpen}
-        aria-controls={isOpen ? listBoxId : undefined}
+        aria-controls={isOpen ? listboxId : undefined}
         aria-haspopup="listbox"
         aria-label={label}
         aria-activedescendant={
           isOpen && options.length > 0
-            ? `${listBoxId}-option-${safeActiveIndex}`
+            ? `${listboxId}-option-${safeActiveIndex}`
             : undefined
         }
         onClick={handleToggle}
@@ -299,14 +300,14 @@ export default function Dropdown({
       {/* Liste déroulante */}
       {isOpen && (
         <div className={styles.listboxSurface}>
-          <div ref={listboxRef} id={listBoxId} role="listbox" className={styles.listbox}>
+          <div ref={listboxRef} id={listboxId} role="listbox" className={styles.listbox}>
             {options.map((option, index) => {
               const OptionIcon = option.icon;
 
               return (
                 <div
                   key={option.value}
-                  id={`${listBoxId}-option-${index}`}
+                  id={`${listboxId}-option-${index}`}
                   role="option"
                   aria-selected={option.value === value}
                   className={index === safeActiveIndex ? styles.active : ""}

@@ -32,10 +32,14 @@ export default function Toggle({
       className={`${styles.toggle} ${variant === "outlined" ? styles.outlined : ""}`}
     >
       <span className={styles.content}>
-        <span id={labelId} className={styles.label}>{label}</span>
+        <span id={labelId} className={styles.label}>
+          {label}
+        </span>
 
         {description && (
-          <span id={descriptionId} className={styles.description}>{description}</span>
+          <span id={descriptionId} className={styles.description}>
+            {description}
+          </span>
         )}
       </span>
 

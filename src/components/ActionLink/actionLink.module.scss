@@ -1,7 +1,7 @@
 @use "../../styles/abstracts/variables" as vars;
 
 /* ==========================================
- * Styles du lien d'action
+ * Styles ActionLink
  * ========================================== */
 
 .actionLink {
@@ -20,11 +20,6 @@
         background vars.$transition-duration-fast
             vars.$transition-easing-default;
 
-    .externalIcon {
-        flex-shrink: 0;
-        margin-left: auto;
-    }
-
     &:hover {
         transform: scale(1.02);
     }
@@ -32,6 +27,11 @@
     &:active {
         transform: scale(0.98);
     }
+}
+
+.externalIcon {
+    flex-shrink: 0;
+    margin-left: auto;
 }
 
 .primary {

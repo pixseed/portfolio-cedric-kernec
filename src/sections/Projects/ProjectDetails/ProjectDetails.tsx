@@ -1,9 +1,3 @@
-import type { Project } from "../../../types/projects";
-import TechnologyBadge from "../../../components/TechnologyBadge/TechnologyBadge";
-import ActionLink from "../../../components/ActionLink/ActionLink";
-import Card from "../../../components/Cards/Cards";
-import ProjectImageGallery from "./ProjectImageGallery/ProjectImageGallery";
-
 import {
   WarningCircleIcon,
   LightbulbIcon,
@@ -11,6 +5,13 @@ import {
   SealCheckIcon,
   CodeIcon,
 } from "@phosphor-icons/react";
+
+import TechnologyBadge from "../../../components/TechnologyBadge/TechnologyBadge";
+import ActionLink from "../../../components/ActionLink/ActionLink";
+import Card from "../../../components/Card/Card";
+import ProjectImageGallery from "./ProjectImageGallery/ProjectImageGallery";
+
+import type { Project } from "../../../types/projects";
 
 import styles from "./projectDetails.module.scss";
 
@@ -28,20 +29,22 @@ export default function ProjectDetails({ project }: ProjectDetailsProps) {
           <ProjectImageGallery key={project.id} project={project} />
 
           {/* Présentation du projet */}
-          <div className={styles.projectInformations}>
-            <span className={styles.projectCategory}>{project.categoryLabel}</span>
-            <h3 className={styles.projectTitle}>{project.title}</h3>
-            <p className={styles.projectDescription}>{project.description}</p>
+          <div className={styles.projectInformation}>
+            <span className={styles.projectCategory}>
+              {project.categoryLabel}
+            </span>
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
           </div>
 
           {/* Liens du projet */}
           <div className={styles.projectLinks}>
             {project.links.map((link) => (
               <ActionLink
-                key={link.link}
+                key={link.href}
                 label={link.label}
                 icon={link.icon}
-                href={link.link}
+                href={link.href}
                 variant="neutral"
                 external
                 showExternalIcon

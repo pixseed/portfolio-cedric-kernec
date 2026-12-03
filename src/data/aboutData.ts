@@ -5,7 +5,9 @@ import {
   type Icon,
 } from "@phosphor-icons/react";
 
-/*
+import type { Accent } from "../types/ui";
+
+/**
  * Décrit les données nécessaires à l'affichage d'un axe
  * de la section À propos.
  */
@@ -15,10 +17,10 @@ type AxisItem = {
   icon: Icon;
   title: string;
   description: string;
-  accent: "primary" | "secondary" | "accent";
+  accent: Accent;
 };
 
-/*
+/**
  * Source unique des axes présentés dans la section À propos.
  *
  * Chaque entrée fournit les informations nécessaires au composant

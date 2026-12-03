@@ -5,10 +5,14 @@ import {
   LinkedinLogoIcon,
 } from "@phosphor-icons/react";
 
-import logo from "../../assets/images/logos/pixseed-logo-full.webp";
 import ActionLink from "../../components/ActionLink/ActionLink";
 import SocialLink from "../../components/SocialLink/SocialLink";
+
 import { requestSectionNavigation } from "../../utils/requestSectionNavigation";
+
+import { personalLinks } from "../../data/personalLinksData";
+
+import logo from "../../assets/images/logos/pixseed-logo-full.webp";
 
 import styles from "./footer.module.scss";
 
@@ -42,8 +46,8 @@ export default function Footer() {
           <div className={styles.actions}>
             <ActionLink
               label="Télécharger mon CV"
-              href="/documents/cv-cedric-kernec.pdf"
-              download="CV-Cedric-Kernec"
+              href={personalLinks.cv.href}
+              download={personalLinks.cv.download}
               icon={DownloadSimpleIcon}
               iconPosition="right"
               appearance="text"
@@ -67,13 +71,13 @@ export default function Footer() {
 
           <div className={styles.socialMedia}>
             <SocialLink
-              href="https://www.linkedin.com/in/cedric-kernec"
+              href={personalLinks.linkedin}
               ariaLabel="LinkedIn"
               icon={LinkedinLogoIcon}
             />
 
             <SocialLink
-              href="https://github.com/pixseed"
+              href={personalLinks.github}
               ariaLabel="GitHub"
               icon={GithubLogoIcon}
             />

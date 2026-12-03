@@ -1,11 +1,12 @@
 import { BriefcaseIcon, GraduationCapIcon } from "@phosphor-icons/react";
 
 import ActionLink from "../../../components/ActionLink/ActionLink";
-import Card from "../../../components/Cards/Cards";
+import Card from "../../../components/Card/Card";
 import TechnologyList from "../../../components/TechnologyList/TechnologyList";
 
-import type { JourneyEntry } from "../../../types/journey";
 import { formatJourneyDate } from "../../../utils/formatJourneyDate";
+
+import type { JourneyEntry } from "../../../types/journey";
 
 import styles from "./journeyItem.module.scss";
 
@@ -31,7 +32,7 @@ export default function JourneyItem({
   headingLevel = 3,
 }: JourneyItemProps) {
   // ===============================================================
-  // Derived Data
+  // Derived data
   // ===============================================================
 
   // Détermine l'icône, la couleur et le libellé de catégorie selon le type d'étape.
@@ -53,9 +54,11 @@ export default function JourneyItem({
   // Return
   // ===============================================================
 
-  // Card gère la présentation commune (icône, surtitre, titre et description).
-  // JourneyItem compose les informations propres au parcours dans ses children.
-  // Le regroupement par année et le placement sur l'axe restent à la charge de Journey.
+  /*
+   * Card gère la présentation commune (icône, surtitre, titre et description).
+   * JourneyItem compose les informations propres au parcours dans ses children.
+   * Le regroupement par année et le placement sur l'axe restent à la charge de Journey.
+   */
   return (
     <Card
       icon={isEducation ? GraduationCapIcon : BriefcaseIcon}

@@ -1,12 +1,13 @@
-import { XIcon } from "@phosphor-icons/react";
 import {
   useRef,
+  useEffect,
+  useLayoutEffect,
   type ReactNode,
   type MouseEvent,
   type UIEvent,
-  useEffect,
-  useLayoutEffect,
 } from "react";
+import { XIcon } from "@phosphor-icons/react";
+
 import styles from "./modal.module.scss";
 
 type ModalProps = {
@@ -67,7 +68,7 @@ export default function Modal({
    * @param event - Événement de clic sur le dialogue.
    */
   function handleDialogClick(event: MouseEvent<HTMLDialogElement>) {
-    /**
+    /*
      * Protège contre un évènement activé au clavier.
      * - event.detail === 0 : clic généré par une activation clavier
      * - event.detail === 1 : génération lors d'un clic.
@@ -105,7 +106,7 @@ export default function Modal({
   // Effects
   // ===============================================================
 
-  /**
+  /*
    * Synchronise l'ouverture native du dialogue
    * avec la propriété isOpen.
    *
@@ -123,7 +124,7 @@ export default function Modal({
     }
   }, [isOpen]);
 
-  /**
+  /*
    * Bloque le défilement de la page pendant l'ouverture
    * de la modale et restaure sa valeur initiale à la fermeture.
    */
@@ -140,7 +141,7 @@ export default function Modal({
     };
   }, [isOpen]);
 
-  /**
+  /*
    * Synchronise le défilement lors d'un changement de vue.
    *
    * - Galerie : restaure sa dernière position.
@@ -156,7 +157,7 @@ export default function Modal({
       scrollKey === preserveScrollKey ? preservedScrollRef.current : 0;
   }, [scrollKey, preserveScrollKey, isOpen]);
 
-  /**
+  /*
    * Réinitialise la position mémorisée à la fermeture.
    * Une nouvelle ouverture repartira ainsi du début.
    */
@@ -166,7 +167,7 @@ export default function Modal({
     }
   }, [isOpen]);
 
-  /**
+  /*
    * Place le focus sur le premier bouton du header
    * lorsqu'une fiche est ouverte.
    *

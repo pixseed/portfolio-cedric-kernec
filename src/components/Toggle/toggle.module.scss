@@ -22,45 +22,6 @@
     background: transparent;
     text-align: left;
 
-    .content {
-        display: flex;
-        flex-direction: column;
-        gap: vars.$spacing-2;
-        min-width: 0;
-    }
-
-    .label {
-        font-weight: 600;
-    }
-
-    .description {
-        color: vars.$text-secondary;
-        font-size: 0.785rem;
-    }
-
-    .track {
-        position: relative;
-        flex-shrink: 0;
-        width: 52px;
-        height: 28px;
-        border-radius: vars.$radius-full;
-        background: vars.$neutral-600;
-    }
-
-    .thumb {
-        position: absolute;
-        top: 4px;
-        left: 4px;
-
-        width: 20px;
-        height: 20px;
-        border-radius: vars.$radius-full;
-        background-color: vars.$neutral-100;
-
-        transition: transform vars.$transition-duration-fast
-            vars.$transition-easing-default;
-    }
-
     &.outlined {
         padding: vars.$spacing-4;
         border-radius: vars.$radius-lg;
@@ -80,8 +41,47 @@
     }
 }
 
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: vars.$spacing-2;
+    min-width: 0;
+}
+
+.label {
+    font-weight: 600;
+}
+
+.description {
+    color: vars.$text-secondary;
+    font-size: 0.785rem;
+}
+
+.track {
+    position: relative;
+    flex-shrink: 0;
+    width: 52px;
+    height: 28px;
+    border-radius: vars.$radius-full;
+    background: vars.$neutral-600;
+}
+
+.thumb {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+
+    width: 20px;
+    height: 20px;
+    border-radius: vars.$radius-full;
+    background-color: vars.$neutral-100;
+
+    transition: transform vars.$transition-duration-fast
+        vars.$transition-easing-default;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .toggle .thumb {
+    .thumb {
         transition: none;
     }
 }

@@ -164,14 +164,6 @@
             vars.$transition-easing-default;
     }
 
-    .projectAction {
-        button::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-        }
-    }
-
     @media (hover: hover) {
         &:hover .projectCardInner {
             @include mixins.gradient-border($color1: vars.$background-primary);
@@ -188,7 +180,7 @@
 }
 
 /* ==========================================
- * Styles Projects - TABLETTE
+ * Styles ProjectCard - TABLET
  * ========================================== */
 @media (min-width: vars.$breakpoint-tablet) {
     .carousel .projectIllustration {
@@ -197,7 +189,7 @@
 }
 
 /* ==========================================
- * Styles Projects - TABLETTE LARGE
+ * Styles ProjectCard - TABLET LARGE
  * ========================================== */
 @media (min-width: vars.$breakpoint-tablet-lg) {
     .carousel .projectIllustration {
@@ -206,7 +198,7 @@
 }
 
 /* ==========================================
- * Styles Projects - DESKTOP
+ * Styles ProjectCard - DESKTOP
  * ========================================== */
 @media (min-width: vars.$breakpoint-desktop) {
     .carousel {

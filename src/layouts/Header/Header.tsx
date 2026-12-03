@@ -1,9 +1,9 @@
-import Navbar from '../../components/Navbar/Navbar';
-import { requestSectionNavigation } from '../../utils/requestSectionNavigation';
+import Navbar from "../../components/Navbar/Navbar";
+import { requestSectionNavigation } from "../../utils/requestSectionNavigation";
 
-import logo from '../../assets/images/logos/pixseed-logo-full.webp';
+import logo from "../../assets/images/logos/pixseed-logo-full.webp";
 
-import styles from './header.module.scss';
+import styles from "./header.module.scss";
 
 /**
  * Synchronise la Navbar avec la destination du logo.
@@ -17,7 +17,7 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={`${styles.headerContent} container`}>
-        <a href='#home' onClick={handleLogoClick} className={styles.logo}>
+        <a href="#home" onClick={handleLogoClick} className={styles.logo}>
           <img src={logo} alt="PixSeed" width={450} height={150} />
         </a>
         <Navbar />

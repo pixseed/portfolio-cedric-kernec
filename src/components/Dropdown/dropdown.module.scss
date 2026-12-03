@@ -52,7 +52,7 @@
 
     @include mixins.glass-surface();
 
-    animation: dropdownSlide vars.$transition-duration-fast ease-out both;
+    animation: dropdown-slide vars.$transition-duration-fast ease-out both;
 }
 
 .listbox {
@@ -82,7 +82,7 @@
             box-shadow vars.$transition-duration-fast
                 vars.$transition-easing-default;
 
-        animation: dropdownFade vars.$transition-duration-fast ease-out both;
+        animation: dropdown-fade vars.$transition-duration-fast ease-out both;
 
         &:hover {
             background-color: rgba(vars.$secondary, 0.25);
@@ -118,7 +118,7 @@
  * Animations
  * ========================================== */
 
-@keyframes dropdownFade {
+@keyframes dropdown-fade {
     from {
         opacity: 0;
     }
@@ -128,7 +128,7 @@
     }
 }
 
-@keyframes dropdownSlide {
+@keyframes dropdown-slide {
     from {
         transform: translateY(-8px);
     }
@@ -139,7 +139,7 @@
 }
 
 /* ==========================================
- * Accessibilité
+ * Accessibility
  * ========================================== */
 
 @media (prefers-reduced-motion: reduce) {

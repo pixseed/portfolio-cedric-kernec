@@ -1,19 +1,21 @@
 import { useEffect, useState, useRef } from "react";
+import { PlusIcon, ListIcon, XIcon } from "@phosphor-icons/react";
+
+import SectionNavigation from "../SectionNavigation/SectionNavigation";
+
+import { navigationItems, type NavigationItem } from "./navigationData";
 
 import pixseedLeafIcon from "../../assets/images/logos/pixseed-logo-leaf.webp";
 
-import { PlusIcon, ListIcon, XIcon } from "@phosphor-icons/react";
-import type { NavigationItem } from "./navigationData";
-import { navigationItems } from "./navigationData";
-import SectionNavigation from "../SectionNavigation/SectionNavigation";
-
 import styles from "./navbar.module.scss";
+
+const ACTIVATION_LINE_RATIO = 0.4;
 
 // ===============================================================
 // Navigation types and data
 // ===============================================================
 
-/*
+/**
  * Représente la disposition responsive actuelle de la navigation.
  *
  * Cette valeur permet à la logique React de rester synchronisée
@@ -21,7 +23,7 @@ import styles from "./navbar.module.scss";
  */
 type NavigationLayout = "tablet" | "tablet-large" | "desktop";
 
-/*
+/**
  * Recherche un élément de navigation à partir de son identifiant.
  *
  * Une erreur explicite est levée si l'identifiant demandé n'existe pas,
@@ -37,16 +39,14 @@ function getNavigationItem(id: string): NavigationItem {
   return item;
 }
 
-/*
- * Accueil et Contact possèdent une position spécifique dans la navbar mobile,
- * mais leurs données restent issues de la source commune.
- */
+// Accueil et Contact possèdent une position spécifique dans la navbar mobile,
+// mais leurs données restent issues de la source commune.
 const homeItem = getNavigationItem("home");
 const contactItem = getNavigationItem("contact");
 const HomeIcon = homeItem.icon;
 const ContactIcon = contactItem.icon;
 
-/*
+/**
  * Crée une media query à partir d'un breakpoint exposé par les styles.
  *
  * La valeur est récupérée depuis une custom property CSS afin de conserver
@@ -60,7 +60,7 @@ function getMediaQuery(breakpoint: string): MediaQueryList {
   return window.matchMedia(`(min-width: ${breakpointValue})`);
 }
 
-/*
+/**
  * Détermine la disposition actuelle de la navigation à partir
  * des breakpoints responsive, du plus large au plus petit.
  */
@@ -78,7 +78,7 @@ function getNavigationLayout(): NavigationLayout {
 
 export default function Navbar() {
   // ===============================================================
-  // State
+  // States
   // ===============================================================
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -87,10 +87,8 @@ export default function Navbar() {
   const [navigationLayout, setNavigationLayout] =
     useState<NavigationLayout>(getNavigationLayout);
 
-  /*
-   * Position et dimensions des indicateurs visuels de section active.
-   * Ces valeurs sont calculées dynamiquement à partir des éléments du DOM.
-   */
+  // Position et dimensions des indicateurs visuels de section active.
+  // Ces valeurs sont calculées dynamiquement à partir des éléments du DOM.
   const [activeIndicatorStyle, setActiveIndicatorStyle] = useState({
     left: 0,
     width: 0,
@@ -107,15 +105,13 @@ export default function Navbar() {
   // Refs
   // ===============================================================
 
-  /*
-   * Référence vers les éléments du DOM nécessaires aux calculs
-   * de position et à la détection des clics extérieurs.
-   */
+  // Référence vers les éléments du DOM nécessaires aux calculs
+  // de position et à la détection des clics extérieurs.
   const navbarRef = useRef<HTMLElement>(null);
   const primaryMenuRef = useRef<HTMLUListElement>(null);
   const tabletDropdownRef = useRef<HTMLUListElement>(null);
 
-  /**
+  /*
    * Mémorise la destination d'une navigation par clic.
    *
    * Pendant le défilement automatique, le suivi conserve cette destination
@@ -167,7 +163,7 @@ export default function Navbar() {
     handleNavigationClick(id);
   }
 
-  /*
+  /**
    * Lors d'un clic sur un lien, active immédiatement la destination
    * et la mémorise jusqu'à ce que le scroll automatique l'atteigne.
    */
@@ -216,7 +212,7 @@ export default function Navbar() {
     };
   }, [isMobileMenuOpen, isTabletDropdownOpen]);
 
-  /**
+  /*
    * Synchronise la navbar avec les ancres, indépendamment des animations visuelles.
    *
    * La section active est la dernière dont le début a franchi le repère situé
@@ -242,7 +238,7 @@ export default function Navbar() {
     function updateActiveSection() {
       frameId = null;
 
-      const activationLine = window.innerHeight * 0.4;
+      const activationLine = window.innerHeight * ACTIVATION_LINE_RATIO;
       let currentSection = sections[0];
 
       // Retient la dernière section dont le début a franchi le repère.
@@ -289,7 +285,7 @@ export default function Navbar() {
     };
   }, []);
 
-  /**
+  /*
    * Libère la destination mémorisée lorsque l'utilisateur reprend
    * manuellement le défilement.
    */
@@ -435,7 +431,7 @@ export default function Navbar() {
     };
   }, []);
 
-  /**
+  /*
    * Active et mémorise la destination demandée depuis l'extérieur
    * de la Navbar, notamment lors d'un clic sur le logo du Header.
    */
@@ -459,7 +455,7 @@ export default function Navbar() {
   // Helpers
   // ===============================================================
 
-  /*
+  /**
    * Retourne la classe responsive nécessaire à chaque lien du menu principal.
    *
    * Les éléments `tabletOptional` apparaissent dans le menu principal
@@ -483,6 +479,7 @@ export default function Navbar() {
   // ===============================================================
   // Return
   // ===============================================================
+
   return (
     <>
       <nav
