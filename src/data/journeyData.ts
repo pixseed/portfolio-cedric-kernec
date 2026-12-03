@@ -1,5 +1,5 @@
-import type { JourneyEntry } from "../types/journey";
 import { technologies } from "./technologiesData";
+import type { JourneyEntry } from "../types/journey";
 
 export const journeyEntries: JourneyEntry[] = [
   {

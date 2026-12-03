@@ -1,3 +1,4 @@
+import { useState, useEffect, useRef, useCallback } from "react";
 import {
   ArrowLeftIcon,
   CaretLeftIcon,
@@ -5,19 +6,20 @@ import {
   SquaresFourIcon,
 } from "@phosphor-icons/react";
 import useEmblaCarousel from "embla-carousel-react";
-import { useState, useEffect, useRef, useCallback } from "react";
 
-import type { Project, ProjectCategory } from "../../types/projects";
-import { projects } from "../../data/projectsData";
-import ProjectCard from "./ProjectCard/ProjectCard";
 import ActionButton from "../../components/ActionButton/ActionButton";
-
 import Modal from "../../components/Modal/Modal";
+import ProjectCard from "./ProjectCard/ProjectCard";
 import ProjectDetails from "./ProjectDetails/ProjectDetails";
 import ProjectsGallery from "./ProjectsGallery/ProjectsGallery";
-import { getCircularIndex } from "../../utils/getCircularIndex";
+
 import { useEmblaSelectedIndex } from "../../hooks/useEmblaSelectedIndex";
 import useSwipeNavigation from "../../hooks/useSwipeNavigation";
+import { getCircularIndex } from "../../utils/getCircularIndex";
+import { shouldIgnoreNavigationKey } from "../../utils/shouldIgnoreNavigationKey";
+
+import { projects } from "../../data/projectsData";
+import type { Project, ProjectCategory } from "../../types/projects";
 
 import styles from "./projects.module.scss";
 
@@ -56,10 +58,10 @@ export default function Projects() {
   const nextProjectButtonRef = useRef<HTMLButtonElement>(null);
 
   // ===============================================================
-  // Derived Data
+  // Derived data
   // ===============================================================
 
-  /**
+  /*
    * Détermine les projets à parcourir selon le filtre de la galerie.
    * Depuis le carrousel ou sans filtre, conserve tous les projets.
    */
@@ -68,7 +70,7 @@ export default function Projects() {
       ? projects.filter((project) => project.category === galleryCategory)
       : projects;
 
-  /**
+  /*
    * Recherche la position du projet sélectionné dans la liste à parcourir.
    * Sert au compteur affiché dans la modale.
    * Vaut -1 sans sélection ou si le projet est absent de cette liste.
@@ -194,7 +196,7 @@ export default function Projects() {
   // Effects
   // ===============================================================
 
-  /**
+  /*
    * Permet de naviguer entre les projets
    * avec les flèches gauche et droite du clavier.
    */
@@ -207,18 +209,7 @@ export default function Projects() {
         return;
       }
 
-      // Ne pas intercepter les raccourcis avec modificateurs.
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
-        return;
-      }
-
-      // Ne pas intercepter la saisie dans un champ.
-      const target = event.target;
-
-      if (
-        target instanceof HTMLElement &&
-        (target.isContentEditable || target.matches("input, textarea, select"))
-      ) {
+      if (shouldIgnoreNavigationKey(event)) {
         return;
       }
 
@@ -348,7 +339,7 @@ export default function Projects() {
                   <SquaresFourIcon aria-hidden="true" />
                 )}
 
-                <span className={styles.modalBackLabel}>
+                <span>
                   <span
                     className={styles.modalBackLabelMobile}
                     aria-hidden="true"

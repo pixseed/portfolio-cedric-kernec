@@ -1,5 +1,10 @@
 import nodemailer from "nodemailer";
 
+import {
+  contactFieldLimits,
+  contactEmailPattern,
+} from "../shared/contactValidation.ts";
+
 /**
  * Point d'entrée serveur du formulaire de contact.
  * Accepte uniquement les requêtes POST, valide les données reçues,
@@ -86,10 +91,10 @@ export default {
 
     // Applique côté serveur les mêmes limites de longueur que dans le formulaire.
     if (
-      name.length > 100 ||
-      email.length > 254 ||
-      subject.length > 150 ||
-      message.length > 5000
+      name.length > contactFieldLimits.name ||
+      email.length > contactFieldLimits.email ||
+      subject.length > contactFieldLimits.subject ||
+      message.length > contactFieldLimits.message
     ) {
       return Response.json(
         {
@@ -101,9 +106,7 @@ export default {
     }
 
     // Vérifie une structure courante d'adresse e-mail, sans garantir son existence.
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(email)) {
+    if (!contactEmailPattern.test(email)) {
       return Response.json(
         { error: "Veuillez saisir une adresse e-mail valide." },
         { status: 400 },

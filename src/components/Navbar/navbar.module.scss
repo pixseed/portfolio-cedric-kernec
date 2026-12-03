@@ -6,7 +6,7 @@ $mobile-bubble-size: 72px;
 $navigation-spacing: vars.$navigation-spacing;
 
 /* ==========================================
- * Styles communs
+ * Styles Navbar
  * ========================================== */
 .mobileDropdown a,
 .mobileMenuToggle,
@@ -17,7 +17,7 @@ $navigation-spacing: vars.$navigation-spacing;
 .mainLink svg,
 .mobileMenuToggle svg,
 .mobileDropdown svg {
-    height: 1.5rem;
+    height: vars.$icon-size-md;
     width: auto;
 }
 
@@ -30,7 +30,7 @@ $navigation-spacing: vars.$navigation-spacing;
 }
 
 /* ==========================================
- * Navbar mobile
+ * Styles Navbar - MOBILE
  * ========================================== */
 .navbar {
     position: fixed;
@@ -71,7 +71,7 @@ $navigation-spacing: vars.$navigation-spacing;
 }
 
 /* ==========================================
- * Dropdown mobile
+ * Mobile dropdown
  * ========================================== */
 .mobileDropdown {
     position: absolute;
@@ -123,7 +123,7 @@ $navigation-spacing: vars.$navigation-spacing;
         @include mixins.glass-surface($radius: vars.$radius-full);
     }
 
-    /* Inverse l'ordre de la cascade lors de la fermeture. */
+    // Inverse l'ordre de la cascade lors de la fermeture.
     &:not(.open) {
         li:nth-child(1) {
             transition-delay: 0.15s;
@@ -138,50 +138,50 @@ $navigation-spacing: vars.$navigation-spacing;
             transition-delay: 0s;
         }
     }
-}
 
-/* État ouvert du dropdown mobile */
-.mobileDropdown.open {
-    visibility: visible;
-    transition-delay: 0s;
-
-    li {
-        opacity: 1;
-        transform: translateX(-50%) scale(1);
-        pointer-events: auto;
-    }
-
-    li:nth-child(1) {
-        left: 12%;
-        bottom: 25%;
-
+    // État ouvert du dropdown mobile
+    &.open {
+        visibility: visible;
         transition-delay: 0s;
-    }
 
-    li:nth-child(2) {
-        left: 34.6%;
-        bottom: calc(100% - $mobile-bubble-size);
+        li {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+            pointer-events: auto;
+        }
 
-        transition-delay: 0.05s;
-    }
+        li:nth-child(1) {
+            left: 12%;
+            bottom: 25%;
 
-    li:nth-child(3) {
-        left: 65.4%;
-        bottom: calc(100% - $mobile-bubble-size);
+            transition-delay: 0s;
+        }
 
-        transition-delay: 0.1s;
-    }
+        li:nth-child(2) {
+            left: 34.6%;
+            bottom: calc(100% - $mobile-bubble-size);
 
-    li:nth-child(4) {
-        left: 88%;
-        bottom: 25%;
+            transition-delay: 0.05s;
+        }
 
-        transition-delay: 0.15s;
+        li:nth-child(3) {
+            left: 65.4%;
+            bottom: calc(100% - $mobile-bubble-size);
+
+            transition-delay: 0.1s;
+        }
+
+        li:nth-child(4) {
+            left: 88%;
+            bottom: 25%;
+
+            transition-delay: 0.15s;
+        }
     }
 }
 
 /* ==========================================
- * Bouton central du menu
+ * Menu toggle button
  * ========================================== */
 .mobileMenuToggle {
     position: absolute;
@@ -205,7 +205,7 @@ $navigation-spacing: vars.$navigation-spacing;
 }
 
 /* ==========================================
- * Liens principaux
+ * Main links
  * ========================================== */
 .mainLink {
     display: flex;
@@ -223,7 +223,7 @@ $navigation-spacing: vars.$navigation-spacing;
 }
 
 /* ==========================================
- * Navbar tablette
+ * Styles Navbar - TABLET
  * ========================================== */
 @media (min-width: vars.$breakpoint-tablet) {
     .navbar {
@@ -317,7 +317,7 @@ $navigation-spacing: vars.$navigation-spacing;
     }
 
     .active .pixseedLeafIcon {
-        width: 2rem;
+        width: vars.$icon-size-lg;
         margin-inline-end: vars.$spacing-1;
         opacity: 1;
         transform: scale(1);
@@ -431,7 +431,7 @@ $navigation-spacing: vars.$navigation-spacing;
 }
 
 /* ==========================================
- * Navbar desktop
+ * Styles Navbar - DESKTOP
  * ========================================== */
 @media (min-width: vars.$breakpoint-desktop) {
     .desktopOnly {

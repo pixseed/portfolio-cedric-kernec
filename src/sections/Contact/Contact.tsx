@@ -7,6 +7,8 @@ import {
 import ActionLink from "../../components/ActionLink/ActionLink";
 import ContactForm from "./ContactForm/ContactForm";
 
+import { personalLinks } from "../../data/personalLinksData";
+
 import mascot from "../../assets/images/mascot/contact-mascot.webp";
 
 import styles from "./contact.module.scss";
@@ -42,7 +44,7 @@ export default function Contact() {
               <li>
                 <ActionLink
                   label="Par e-mail"
-                  href="mailto:cedrickernec.ck@gmail.com"
+                  href={personalLinks.email}
                   icon={EnvelopeIcon}
                   appearance="text"
                   variant="neutral"
@@ -51,7 +53,7 @@ export default function Contact() {
               <li>
                 <ActionLink
                   label="LinkedIn"
-                  href="https://www.linkedin.com/in/cedric-kernec"
+                  href={personalLinks.linkedin}
                   icon={LinkedinLogoIcon}
                   appearance="text"
                   variant="neutral"
@@ -61,7 +63,7 @@ export default function Contact() {
               <li>
                 <ActionLink
                   label="GitHub"
-                  href="https://www.github.com/pixseed"
+                  href={personalLinks.github}
                   icon={GithubLogoIcon}
                   appearance="text"
                   variant="neutral"

@@ -21,7 +21,7 @@ export default function useScrollEdges<T extends HTMLElement>(
   { enabled = true }: ScrollEdgesOptions = {},
 ) {
   // ===============================================================
-  // State
+  // States
   // ===============================================================
 
   const [canScrollStart, setCanScrollStart] = useState(false);

@@ -5,6 +5,7 @@ import TechnologyList from "../../../components/TechnologyList/TechnologyList";
 import ImageWithFallback from "../../../components/ImageWithFallback/ImageWithFallback";
 
 import useScrollEdges from "../../../hooks/useScrollEdges";
+
 import type { Project } from "../../../types/projects";
 
 import styles from "./projectCard.module.scss";
@@ -45,11 +46,16 @@ export default function ProjectCard(props: ProjectCardProps) {
   });
 
   // ===============================================================
-  // Handles
+  // Handlers
   // ===============================================================
 
   function handleCardClick() {
-    if (props.variant !== "gallery" && !props.isActive) {
+    if (props.variant === "gallery") {
+      onOpen();
+      return;
+    }
+
+    if (!props.isActive) {
       props.onSelect();
     }
   }
@@ -81,7 +87,7 @@ export default function ProjectCard(props: ProjectCardProps) {
           <span className={styles.projectCategory}>
             {project.categoryLabel}
           </span>
-          <h3 className={styles.projectTitle}>{project.title}</h3>
+          <h3>{project.title}</h3>
           <div
             className={`
             ${styles.projectIntroductionWrapper}
@@ -110,7 +116,10 @@ export default function ProjectCard(props: ProjectCardProps) {
               ariaLabel={`En savoir plus sur ${project.title}`}
               rightIcon={ArrowsOutSimpleIcon}
               variant={!isCarousel || isActive ? "filled" : "muted"}
-              onClick={onOpen}
+              onClick={(event) => {
+                event.stopPropagation();
+                onOpen();
+              }}
             />
           </div>
         </div>

@@ -51,7 +51,7 @@
 }
 
 /* ==========================================
- * Styles IntroTransition - ANIMATION
+ * Styles IntroTransition - ANIMATIONS
  * ========================================== */
 
 @media (min-width: vars.$breakpoint-desktop) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
@@ -107,7 +107,7 @@
     }
 }
 
-/* Garde les liens et leur contour de focus visibles pendant l'interaction. */
+// Garde les liens et leur contour de focus visibles pendant l'interaction.
 .scrollTrack [data-intro-layer="hero-content"]:has(:focus-visible) {
     animation: none;
 }

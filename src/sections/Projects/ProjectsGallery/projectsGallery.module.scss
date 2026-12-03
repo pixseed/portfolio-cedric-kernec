@@ -24,16 +24,14 @@
     gap: vars.$spacing-4;
 }
 
-.galleryFilter {
-    .mobileFilter {
-        display: flex;
-        flex-direction: column;
-        gap: vars.$spacing-2;
-    }
+.mobileFilter {
+    display: flex;
+    flex-direction: column;
+    gap: vars.$spacing-2;
+}
 
-    .desktopFilter {
-        display: none;
-    }
+.desktopFilter {
+    display: none;
 }
 
 .filterButton {
@@ -68,19 +66,17 @@
 }
 
 /* ==========================================
- * Styles Projects - TABLETTE
+ * Styles ProjectsGallery - TABLET
  * ========================================== */
 @media (min-width: vars.$breakpoint-tablet) {
-    .galleryFilter {
-        .mobileFilter {
-            display: none;
-        }
+    .mobileFilter {
+        display: none;
+    }
 
-        .desktopFilter {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: vars.$spacing-2;
-        }
+    .desktopFilter {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: vars.$spacing-2;
     }
 }

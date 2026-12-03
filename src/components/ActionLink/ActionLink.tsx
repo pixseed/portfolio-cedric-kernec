@@ -1,9 +1,11 @@
-import { type Icon, ArrowSquareOutIcon } from "@phosphor-icons/react";
+import { ArrowSquareOutIcon, type Icon } from "@phosphor-icons/react";
+
 import styles from "./actionLink.module.scss";
 
 type ActionLinkProps = {
   label: string;
   href: string;
+  /** Rôle visuel du lien : secondary désigne une action secondaire, pas la couleur de marque. */
   variant?: "primary" | "secondary" | "neutral";
   icon?: Icon;
   iconPosition?: "left" | "right";

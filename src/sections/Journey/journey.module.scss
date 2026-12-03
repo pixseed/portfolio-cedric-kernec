@@ -219,18 +219,6 @@ $timeline-mobile-indent: vars.$spacing-8;
     }
 }
 
-@keyframes journey-card-enter {
-    from {
-        opacity: 0;
-        translate: 0 1.5rem;
-    }
-
-    to {
-        opacity: 1;
-        translate: 0 0;
-    }
-}
-
 /* ==========================================
  * Styles Journey - TABLET
  * ========================================== */
@@ -241,7 +229,7 @@ $timeline-mobile-indent: vars.$spacing-8;
 }
 
 /* ==========================================
- * Journey overview - LARGE SCREENS
+ * Styles Journey overview - LARGE SCREENS
  * ========================================== */
 
 @media (min-width: vars.$breakpoint-desktop) and (min-height: 375px) {
@@ -282,27 +270,27 @@ $timeline-mobile-indent: vars.$spacing-8;
             list-style: none;
         }
 
-        .overviewViewport > ol {
-            position: relative;
-            isolation: isolate;
-
-            &::before {
-                content: "";
-                position: absolute;
-                top: vars.$spacing-2;
-                bottom: vars.$spacing-2;
-                left: calc(50% + var(--overview-year-width) / 2);
-                transform: translateX(-50%);
-                width: 1px;
-
-                background-color: vars.$neutral-600;
-                pointer-events: none;
-                z-index: -1;
-            }
-        }
-
         li {
             margin: 0;
+        }
+    }
+
+    .overviewViewport > ol {
+        position: relative;
+        isolation: isolate;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: vars.$spacing-2;
+            bottom: vars.$spacing-2;
+            left: calc(50% + var(--overview-year-width) / 2);
+            transform: translateX(-50%);
+            width: 1px;
+
+            background-color: vars.$neutral-600;
+            pointer-events: none;
+            z-index: -1;
         }
     }
 
@@ -479,7 +467,7 @@ $timeline-mobile-indent: vars.$spacing-8;
     @supports (animation-timeline: view()) {
         .header {
             @include mixins.scroll-animation(
-                $name: journey-card-enter,
+                $name: global(content-enter),
                 $range: entry 0% cover 30%
             );
 
@@ -490,7 +478,7 @@ $timeline-mobile-indent: vars.$spacing-8;
 
         .timelineItem > article {
             @include mixins.scroll-animation(
-                $name: journey-card-enter,
+                $name: global(content-enter),
                 $range: entry 0% entry 100%
             );
 

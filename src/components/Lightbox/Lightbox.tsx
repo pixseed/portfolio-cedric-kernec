@@ -1,13 +1,15 @@
 import { useState, useCallback, useEffect, useRef, type MouseEvent } from "react";
 import { CaretLeftIcon, CaretRightIcon, XIcon } from "@phosphor-icons/react";
+
+import ImageWithFallback from "../ImageWithFallback/ImageWithFallback";
+
+import useSwipeNavigation from "../../hooks/useSwipeNavigation";
 import { getCircularIndex } from "../../utils/getCircularIndex";
+import { shouldIgnoreNavigationKey } from "../../utils/shouldIgnoreNavigationKey";
 
 import type { ProjectImage } from "../../types/projects";
 
-import useSwipeNavigation from "../../hooks/useSwipeNavigation";
-
 import imageUnavailable from "../../assets/images/fallbacks/image-unavailable.webp";
-import ImageWithFallback from "../ImageWithFallback/ImageWithFallback";
 
 import styles from "./lightbox.module.scss";
 
@@ -29,7 +31,7 @@ export default function Lightbox({
   onNavigate,
 }: LightboxProps) {
   // ===============================================================
-  // State
+  // States
   // ===============================================================
 
   // Conserve le sens du dernier changement pour orienter l'animation.
@@ -99,16 +101,7 @@ export default function Lightbox({
     if (!dialog) return;
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
-        return;
-      }
-
-      const target = event.target;
-
-      if (
-        target instanceof HTMLElement &&
-        (target.isContentEditable || target.matches("input, textarea,select"))
-      ) {
+      if (shouldIgnoreNavigationKey(event)) {
         return;
       }
 

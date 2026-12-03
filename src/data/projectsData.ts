@@ -19,7 +19,7 @@ import artisanHome from "../assets/images/projects/trouve-ton-artisan/trouve-ton
 import artisanCategoriesMenu from "../assets/images/projects/trouve-ton-artisan/trouve-ton-artisan-categories-menu.png";
 import artisanList from "../assets/images/projects/trouve-ton-artisan/trouve-ton-artisan-artisan-list.png";
 import artisanDetails from "../assets/images/projects/trouve-ton-artisan/trouve-ton-artisan-artisan-details.png";
-import apiRussellIllustration from "../assets/images/projects/russell/russell-main.png";
+import apiRussellIllustration from "../assets/images/projects/russell/russell-main.webp";
 import apiRussellAuth from "../assets/images/projects/russell/russell-auth.png";
 import apiRussellDashboard from "../assets/images/projects/russell/russell-dashboard-admin.png";
 import apiRussellReservations from "../assets/images/projects/russell/russell-reservation-management.png";
@@ -28,7 +28,7 @@ import tifosiIllustration from "../assets/images/projects/tifosi/tifosi-main.web
 import tifosiEerDiagram from "../assets/images/projects/tifosi/tifosi-eer-diagram.png";
 import tifosiJoinQuery from "../assets/images/projects/tifosi/tifosi-join-query.png";
 import tifosiAggregationQuery from "../assets/images/projects/tifosi/tifosi-aggregation-query.png";
-import porfolioReactIllustration from "../assets/images/projects/portfolio-react/porfolio-react-main.webp";
+import portfolioReactIllustration from "../assets/images/projects/portfolio-react/portfolio-react-main.webp";
 import portfolioReactHome from "../assets/images/projects/portfolio-react/portfolio-react-home-desktop.png";
 import portfolioReactServices from "../assets/images/projects/portfolio-react/portfolio-react-services-desktop.png";
 import portfolioReactProjects from "../assets/images/projects/portfolio-react/portfolio-react-portfolio-desktop.png";
@@ -53,7 +53,7 @@ import klaxonAdminAgencies from "../assets/images/projects/touche-pas-au-klaxon/
  * Les technologies sont référencées depuis technologiesData
  * pour conserver une source de données commune.
  */
-export const projects: Array<Project> = [
+export const projects: Project[] = [
   {
     id: "project1",
     category: "conception",
@@ -137,17 +137,17 @@ export const projects: Array<Project> = [
       {
         label: "Voir le dépôt",
         icon: GithubLogoIcon,
-        link: "https://github.com/pixseed/kernec-cedric-devoir-9-planifier-le-developpement-d-un-site-de-vente",
+        href: "https://github.com/pixseed/kernec-cedric-devoir-9-planifier-le-developpement-d-un-site-de-vente",
       },
       {
         label: "Voir la planification",
         icon: KanbanIcon,
-        link: "https://github.com/users/pixseed/projects/3/views/1",
+        href: "https://github.com/users/pixseed/projects/3/views/1",
       },
       {
         label: "Consulter le dossier projet",
         icon: FilePdfIcon,
-        link: "/documents/la-socketterie-project.pdf",
+        href: "/documents/la-socketterie-project.pdf",
       },
     ],
   },
@@ -236,17 +236,17 @@ export const projects: Array<Project> = [
       {
         label: "Voir le dépôt",
         icon: GithubLogoIcon,
-        link: "https://github.com/pixseed/devoir-bilan-trouve-ton-artisan",
+        href: "https://github.com/pixseed/devoir-bilan-trouve-ton-artisan",
       },
       {
         label: "Voir le projet",
         icon: ArrowSquareOutIcon,
-        link: "https://auvergnerhonealpes-trouve-ton-artisan.netlify.app/",
+        href: "https://auvergnerhonealpes-trouve-ton-artisan.netlify.app/",
       },
       {
         label: "Voir la maquette",
         icon: FigmaLogoIcon,
-        link: "https://www.figma.com/design/C0moU99nW9cfFlHHRzYXxc/Kernec_Cedric_Devoir_Bilan_Trouve_Ton_Artisan?node-id=38-3103&t=fcY6xDrTEQbigvnm-1",
+        href: "https://www.figma.com/design/C0moU99nW9cfFlHHRzYXxc/Kernec_Cedric_Devoir_Bilan_Trouve_Ton_Artisan?node-id=38-3103&t=fcY6xDrTEQbigvnm-1",
       },
     ],
   },
@@ -339,12 +339,12 @@ export const projects: Array<Project> = [
       {
         label: "Voir le dépôt",
         icon: GithubLogoIcon,
-        link: "https://github.com/pixseed/devoir-6-api-russell",
+        href: "https://github.com/pixseed/devoir-6-api-russell",
       },
       {
         label: "Voir le projet",
         icon: ArrowSquareOutIcon,
-        link: "https://kernec-cedric-devoir-6-api-russell.onrender.com/",
+        href: "https://kernec-cedric-devoir-6-api-russell.onrender.com/",
       },
     ],
   },
@@ -415,7 +415,7 @@ export const projects: Array<Project> = [
       {
         label: "Voir le dépôt",
         icon: GithubLogoIcon,
-        link: "https://github.com/pixseed/devoir-7-tifosi",
+        href: "https://github.com/pixseed/devoir-7-tifosi",
       },
     ],
   },
@@ -472,7 +472,7 @@ export const projects: Array<Project> = [
       technologies.githubApi,
     ],
     illustration: {
-      src: porfolioReactIllustration,
+      src: portfolioReactIllustration,
       width: 1672,
       height: 941,
       alt: "Portfolio de John Doe sur ordinateur, tablette et mobile : accueil avec compétences, galerie de réalisations et formulaire de contact.",
@@ -513,7 +513,7 @@ export const projects: Array<Project> = [
       {
         label: "Voir le dépôt",
         icon: GithubLogoIcon,
-        link: "https://github.com/pixseed/devoir-5-portfolio-react",
+        href: "https://github.com/pixseed/devoir-5-portfolio-react",
       },
     ],
   },
@@ -643,7 +643,7 @@ export const projects: Array<Project> = [
       {
         label: "Voir le dépôt",
         icon: GithubLogoIcon,
-        link: "https://github.com/pixseed/kernec-cedric-devoir-10-mise-en-place-d-une-application-mvc-en-php",
+        href: "https://github.com/pixseed/kernec-cedric-devoir-10-mise-en-place-d-une-application-mvc-en-php",
       },
     ],
   },

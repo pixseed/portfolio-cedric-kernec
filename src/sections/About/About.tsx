@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 
-import useSwipeNavigation from "../../hooks/useSwipeNavigation";
-
 import ActionButton from "../../components/ActionButton/ActionButton";
-import Card from "../../components/Cards/Cards";
+import Card from "../../components/Card/Card";
+
+import useSwipeNavigation from "../../hooks/useSwipeNavigation";
+import { getCircularIndex } from "../../utils/getCircularIndex";
 
 import { axisItems } from "../../data/aboutData";
 
@@ -22,20 +23,18 @@ export default function About() {
   // ===============================================================
 
   // Retrouve la carte précédente, y compris lorsque la première est active.
-  const previousIndex = (activeIndex - 1 + axisItems.length) % axisItems.length;
+  const previousIndex = getCircularIndex(activeIndex, -1, axisItems.length);
 
   // ===============================================================
   // Handlers
   // ===============================================================
 
   function handlePrevious() {
-    setActiveIndex(
-      (index) => (index - 1 + axisItems.length) % axisItems.length,
-    );
+    setActiveIndex((index) => getCircularIndex(index, -1, axisItems.length));
   }
 
   function handleNext() {
-    setActiveIndex((index) => (index + 1) % axisItems.length);
+    setActiveIndex((index) => getCircularIndex(index, 1, axisItems.length));
   }
 
   // Associe les balayages aux mêmes actions que les boutons du carrousel.
@@ -56,7 +55,7 @@ export default function About() {
           {/* Introduction */}
           <div className={styles.introduction} data-intro-layer="about-content">
             <div className={styles.introContent}>
-              <h3 className={styles.subtitle}>
+              <h3>
                 Mon approche en <span className="gradient-text">3 axes</span>
               </h3>
               <div className={styles.description}>

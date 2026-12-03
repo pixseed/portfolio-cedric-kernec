@@ -1,13 +1,18 @@
-import { PaperPlaneTiltIcon } from "@phosphor-icons/react";
 import { useEffect, useId, useRef, useState, type SubmitEvent } from "react";
+import { PaperPlaneTiltIcon } from "@phosphor-icons/react";
 
 import ActionButton from "../../../components/ActionButton/ActionButton";
 
+import {
+  contactFieldLimits,
+  contactEmailPattern,
+} from "../../../../shared/contactValidation";
+
 import styles from "./contactForm.module.scss";
 
-// ==========================================
+// ===============================================================
 // Types
-// ==========================================
+// ===============================================================
 
 type ContactField = "name" | "email" | "subject" | "message";
 type ContactErrors = Partial<Record<ContactField, string>>;
@@ -20,7 +25,7 @@ type SubmissionStatus =
 
 export default function ContactForm() {
   // ===============================================================
-  // IDs
+  // Constants
   // ===============================================================
 
   const id = useId();
@@ -84,7 +89,7 @@ export default function ContactForm() {
       if (
         emailInput instanceof HTMLInputElement &&
         (emailInput.validity.typeMismatch ||
-          !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+          !contactEmailPattern.test(email))
       ) {
         nextErrors.email = "Veuillez saisir une adresse e-mail valide.";
       }
@@ -98,20 +103,20 @@ export default function ContactForm() {
       nextErrors.message = "Veuillez écrire votre message.";
     }
 
-    if (name.length > 100) {
+    if (name.length > contactFieldLimits.name) {
       nextErrors.name = "Le nom ne doit pas dépasser 100 caractères.";
     }
 
-    if (email.length > 254) {
+    if (email.length > contactFieldLimits.email) {
       nextErrors.email =
         "L'adresse e-mail ne doit pas dépasser 254 caractères.";
     }
 
-    if (subject.length > 150) {
+    if (subject.length > contactFieldLimits.subject) {
       nextErrors.subject = "L'objet ne doit pas dépasser 150 caractères.";
     }
 
-    if (message.length > 5000) {
+    if (message.length > contactFieldLimits.message) {
       nextErrors.message = "Le message ne doit pas dépasser 5 000 caractères.";
     }
 
@@ -205,7 +210,7 @@ export default function ContactForm() {
             name="name"
             type="text"
             autoComplete="name"
-            maxLength={100}
+            maxLength={contactFieldLimits.name}
             aria-invalid={errors.name ? true : undefined}
             aria-describedby={errors.name ? nameErrorId : undefined}
             required
@@ -224,7 +229,7 @@ export default function ContactForm() {
             name="email"
             type="email"
             autoComplete="email"
-            maxLength={254}
+            maxLength={contactFieldLimits.email}
             aria-invalid={errors.email ? true : undefined}
             aria-describedby={errors.email ? emailErrorId : undefined}
             required
@@ -243,7 +248,7 @@ export default function ContactForm() {
           id={subjectId}
           name="subject"
           type="text"
-          maxLength={150}
+          maxLength={contactFieldLimits.subject}
           aria-invalid={errors.subject ? true : undefined}
           aria-describedby={errors.subject ? subjectErrorId : undefined}
           required
@@ -261,7 +266,7 @@ export default function ContactForm() {
           id={messageId}
           name="message"
           rows={6}
-          maxLength={5000}
+          maxLength={contactFieldLimits.message}
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={
             errors.message

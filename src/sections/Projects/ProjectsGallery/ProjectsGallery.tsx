@@ -1,11 +1,13 @@
 import { useLayoutEffect, useRef } from "react";
-import type { Project, ProjectCategory } from "../../../types/projects";
-import ProjectCard from "../ProjectCard/ProjectCard";
-import { projectCategories } from "../../../data/projectCategoriesData";
+import { SquaresFourIcon } from "@phosphor-icons/react";
+
 import Dropdown from "../../../components/Dropdown/Dropdown";
+import ProjectCard from "../ProjectCard/ProjectCard";
+
+import { projectCategories } from "../../../data/projectCategoriesData";
+import type { Project, ProjectCategory } from "../../../types/projects";
 
 import styles from "./projectsGallery.module.scss";
-import { SquaresFourIcon } from "@phosphor-icons/react";
 
 /**
  * Prépare les catégories pour leur utilisation dans la galerie.
@@ -41,7 +43,7 @@ export default function ProjectsGallery({
   focusProjectId,
 }: ProjectsGalleryProps) {
   // ===============================================================
-  // Ref
+  // Refs
   // ===============================================================
 
   const galleryGridRef = useRef<HTMLDivElement>(null);
@@ -50,7 +52,7 @@ export default function ProjectsGallery({
   // Derived data
   // ===============================================================
 
-  /**
+  /*
    * Filtre les projets selon la catégorie sélectionnée.
    * Retourne tous les projets si aucune catégorie n'est sélectionnée.
    */
@@ -58,7 +60,7 @@ export default function ProjectsGallery({
     return selectedCategory === null || selectedCategory === project.category;
   });
 
-  /**
+  /*
    * Calcule le nombre de projets par catégorie en un seul parcours.
    * Chaque catégorie est initialisée à zéro avant le comptage.
    */
@@ -72,7 +74,7 @@ export default function ProjectsGallery({
     ) as Record<ProjectCategory, number>,
   );
 
-  /**
+  /*
    * Transforme les catégories en options pour le dropdown.
    * Ajoute le nombre de projets correspondant à chaque catégorie.
    */
@@ -85,7 +87,7 @@ export default function ProjectsGallery({
     };
   });
 
-  /**
+  /*
    * Ajoute l'option permettant d'afficher tous les projets
    * aux options de catégories précédemment construites.
    */
@@ -114,7 +116,7 @@ export default function ProjectsGallery({
   // Effects
   // ===============================================================
 
-  /**
+  /*
    * Restaure le focus sur le bouton du dernier projet consulté
    * lorsque l'utilisateur revient dans la galerie.
    */
@@ -145,7 +147,7 @@ export default function ProjectsGallery({
       </div>
 
       {/* Filtre de la galerie */}
-      <div className={styles.galleryFilter}>
+      <div>
         {/* Filtre du mode mobile */}
         <div className={styles.mobileFilter}>
           <Dropdown

@@ -41,15 +41,15 @@
     text-transform: uppercase;
     line-height: 0.9;
     font-size: clamp(3.5rem, 7vw, 7rem);
+}
 
-    .lastname,
-    .firstname {
-        width: fit-content;
-    }
+.lastname,
+.firstname {
+    width: fit-content;
+}
 
-    .lastname {
-        @include mixins.gradient-text(vars.$gradient-primary);
-    }
+.lastname {
+    @include mixins.gradient-text(vars.$gradient-primary);
 }
 
 .title {
@@ -168,7 +168,7 @@
 }
 
 /* ==========================================
- * Styles Hero - TABLETTE
+ * Styles Hero - TABLET
  * ========================================== */
 
 @media (min-width: vars.$breakpoint-tablet) {

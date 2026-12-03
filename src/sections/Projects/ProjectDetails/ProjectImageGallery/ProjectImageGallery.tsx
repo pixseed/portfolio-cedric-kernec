@@ -1,10 +1,12 @@
 import { useState, useRef, useEffect } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
-import Lightbox from "../../../../components/Lightbox/Lightbox";
-import { useEmblaSelectedIndex } from "../../../../hooks/useEmblaSelectedIndex";
 
+import Lightbox from "../../../../components/Lightbox/Lightbox";
 import ImageWithFallback from "../../../../components/ImageWithFallback/ImageWithFallback";
+
+import { useEmblaSelectedIndex } from "../../../../hooks/useEmblaSelectedIndex";
+import { getScrollBehavior } from "../../../../utils/getScrollBehavior";
 
 import type { Project } from "../../../../types/projects";
 
@@ -45,7 +47,7 @@ export default function ProjectImageGallery({
   const activeThumbnailRef = useRef<HTMLButtonElement>(null);
 
   // ===============================================================
-  // Derived Data
+  // Derived data
   // ===============================================================
 
   const images = [project.illustration, ...(project.images ?? [])];
@@ -71,10 +73,6 @@ export default function ProjectImageGallery({
     const containerRect = container.getBoundingClientRect();
     const thumbnailRect = thumbnail.getBoundingClientRect();
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
     container.scrollTo({
       left:
         container.scrollLeft +
@@ -90,9 +88,9 @@ export default function ProjectImageGallery({
         container.clientTop +
         thumbnailRect.height / 2 -
         container.clientHeight / 2,
-      behavior: prefersReducedMotion ? "instant" : "smooth",
+      behavior: getScrollBehavior(),
     });
-  }, [activeIndex])
+  }, [activeIndex]);
 
   // ===============================================================
   // Return

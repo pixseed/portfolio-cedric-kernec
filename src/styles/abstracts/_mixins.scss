@@ -11,6 +11,11 @@
  * ::before : couche extérieure translucide et saturée.
  * ::after  : couche intérieure sombre et floutée.
  *
+ * Réserve les deux pseudo-éléments de l'élément appelant.
+ * Celui-ci doit fournir un repère de positionnement pour les couches absolues
+ * et un contexte d'empilement contenant leurs z-index négatifs.
+ * La mixin ne définit ni position ni isolation sur cet élément.
+ *
  * @param $radius ─ Rayon appliqué aux deux couches de la surface.
  */
 @mixin glass-surface($radius: vars.$radius-lg) {
@@ -43,6 +48,10 @@
 /**
  * Affiche progressivement le décor des liens de navigation inactifs.
  * Réserve ::after au dégradé, derrière le contenu du lien.
+ *
+ * L'élément appelant doit être positionné pour contenir le décor absolu.
+ * La mixin crée son isolation et exclut les éléments portant la classe
+ * .active des effets de survol et de focus.
  */
 @mixin navigation-hover {
     isolation: isolate;
@@ -166,6 +175,14 @@
     background-color: vars.$neutral-700;
 }
 
+/**
+ * Applique le fond, le padding, la bordure et le rayon d'une surface de carte.
+ * Ne définit pas la disposition de son contenu.
+ *
+ * @param $background - Couleur de fond de la surface.
+ * @param $padding - Espacement intérieur de la surface.
+ * @param $border-color - Couleur de la bordure.
+ */
 @mixin surface-card(
     $background: transparent,
     $padding: vars.$spacing-3,
@@ -220,6 +237,10 @@
  *
  * Les pseudo-éléments sont invisibles par défaut.
  * Leur visibilité est contrôlée par le composant utilisant le mixin.
+ *
+ * Réserve ::before et ::after et applique position: relative à l'appelant.
+ * À placer sur l'enveloppe de la zone défilante afin que les dégradés
+ * restent aux extrémités visibles pendant le défilement du contenu.
  *
  * @param $direction - Direction du défilement (horizontal ou vertical).
  * @param $color - Couleur de fond utilisée pour le fondu.
@@ -284,6 +305,15 @@
     }
 }
 
+/**
+ * Ajoute une ligne décorative en dégradé après le contenu de l'élément.
+ * Réserve ::after et l'affiche comme un bloc dans le flux normal.
+ * Sa disposition dépend du mode de mise en page de l'élément appelant.
+ *
+ * @param $width - Largeur de la ligne.
+ * @param $height - Épaisseur de la ligne.
+ * @param $gradient - Dégradé utilisé pour son fond.
+ */
 @mixin decoration-line(
     $width: 20%,
     $height: vars.$decoration-line-thickness,

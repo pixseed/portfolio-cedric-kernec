@@ -1,4 +1,5 @@
 import type { Icon } from "@phosphor-icons/react";
+
 import type { Technology } from "./technology";
 
 export type ProjectId =
@@ -25,7 +26,7 @@ export type ProjectImage = {
 type ProjectLink = {
   label: string;
   icon?: Icon;
-  link: string;
+  href: string;
 };
 
 export type ProjectTechnicalPoint = {
@@ -47,13 +48,13 @@ export type Project = {
 
   problematic: string;
   solution: string;
-  technicalPoints: Array<ProjectTechnicalPoint>;
+  technicalPoints: ProjectTechnicalPoint[];
 
   /** Technologies mises en avant dans les cartes de projet. */
-  featuredTechnologies: Array<Technology>;
+  featuredTechnologies: Technology[];
 
   /** Liste complète des technologies présentées dans la fiche détaillée. */
-  technologies: Array<Technology>;
+  technologies: Technology[];
 
   /** Illustration principale. */
   illustration: ProjectImage;
@@ -61,5 +62,5 @@ export type Project = {
   /** Illustrations complémentaires de la galerie. */
   images?: ProjectImage[];
 
-  links: Array<ProjectLink>;
+  links: ProjectLink[];
 };

@@ -8,6 +8,8 @@ import {
 import ActionLink from "../../components/ActionLink/ActionLink";
 import SocialLink from "../../components/SocialLink/SocialLink";
 
+import { personalLinks } from "../../data/personalLinksData";
+
 import avatar from "../../assets/images/mascot/hero-mascot.webp";
 import avatarMobile from "../../assets/images/mascot/hero-mascot-mobile.webp";
 
@@ -33,8 +35,8 @@ export default function Hero() {
           <div className={styles.cta}>
             <ActionLink
               label="Télécharger mon CV"
-              href="/documents/cv-cedric-kernec.pdf"
-              download="CV-Cedric-Kernec"
+              href={personalLinks.cv.href}
+              download={personalLinks.cv.download}
               icon={DownloadSimpleIcon}
             />
             <ActionLink
@@ -47,12 +49,12 @@ export default function Hero() {
           </div>
           <div className={styles.socialMedia}>
             <SocialLink
-              href="https://www.linkedin.com/in/cedric-kernec"
+              href={personalLinks.linkedin}
               ariaLabel="LinkedIn"
               icon={LinkedinLogoIcon}
             />
             <SocialLink
-              href="https://github.com/pixseed"
+              href={personalLinks.github}
               ariaLabel="GitHub"
               icon={GithubLogoIcon}
             />

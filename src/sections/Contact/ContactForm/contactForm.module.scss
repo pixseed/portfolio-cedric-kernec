@@ -40,7 +40,7 @@
         background-color: vars.$background-secondary;
 
         &[aria-invalid="true"] {
-            border-color: vars.$accent;
+            border-color: vars.$status-error;
         }
     }
 
@@ -64,7 +64,7 @@
 }
 
 .error {
-    color: vars.$accent;
+    color: vars.$status-error;
     font-size: 0.875rem;
     font-weight: 600;
 }
@@ -84,12 +84,12 @@
     }
 
     &[data-status="success"] {
-        border-left-color: vars.$secondary;
+        border-left-color: vars.$status-success;
     }
 
     &[data-status="error"],
     &[data-status="rate-limited"] {
-        border-left-color: vars.$accent;
+        border-left-color: vars.$status-error;
     }
 }
 

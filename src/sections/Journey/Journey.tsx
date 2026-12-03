@@ -7,6 +7,8 @@ import { journeyEntries } from "../../data/journeyData";
 
 import styles from "./journey.module.scss";
 
+const ACTIVATION_LINE_RATIO = 0.4;
+
 export default function Journey() {
   // ===============================================================
   // States
@@ -22,7 +24,7 @@ export default function Journey() {
   const overviewRef = useRef<HTMLDivElement>(null);
 
   // ===============================================================
-  // Derived Data
+  // Derived data
   // ===============================================================
 
   const visibleEntries = showFullJourney
@@ -50,7 +52,7 @@ export default function Journey() {
   // Effects
   // ===============================================================
 
-  /**
+  /*
    * Suit l'étape ayant franchi la ligne de lecture à 40 % de la fenêtre.
    * Actualise les éléments suivis lorsque le mode du parcours change.
    */
@@ -69,7 +71,7 @@ export default function Journey() {
     function updateActiveEntry() {
       if (!section || entries.length === 0) return;
 
-      const activationLine = window.innerHeight * 0.4;
+      const activationLine = window.innerHeight * ACTIVATION_LINE_RATIO;
       const sectionBounds = section.getBoundingClientRect();
 
       // Aucun repère actif lorsque la ligne de lecture est hors de Parcours.
@@ -119,7 +121,7 @@ export default function Journey() {
     };
   }, [showFullJourney]);
 
-  /**
+  /*
    * Maintient le repère actif dans la zone visible de l'aperçu,
    * sans faire défiler la page.
    */

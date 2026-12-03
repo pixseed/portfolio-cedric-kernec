@@ -1,11 +1,13 @@
 import type { Icon } from "@phosphor-icons/react";
+
 import type { Technology } from "./technology";
+import type { Accent } from "./ui";
 
 export type SkillCard = {
   icon: Icon;
   title: string;
   description: string;
-  accent: "primary" | "secondary" | "accent";
+  accent: Accent;
 };
 
 export type SkillDomainId =
@@ -26,6 +28,6 @@ export type SkillDomain = {
   label: string;
 
   description: string;
-  technologies: Array<Technology>;
-  cards: Array<SkillCard>;
+  technologies: Technology[];
+  cards: SkillCard[];
 };

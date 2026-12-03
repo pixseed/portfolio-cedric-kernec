@@ -35,7 +35,7 @@ $card-background: vars.$background-primary;
     }
 }
 
-.projectInformations {
+.projectInformation {
     display: flex;
     flex-direction: column;
     gap: vars.$flow-element;
@@ -73,21 +73,21 @@ $card-background: vars.$background-primary;
             height: vars.$icon-size-sm;
             color: vars.$secondary;
         }
-
-        .technicalPointContent {
-            display: flex;
-            flex-direction: column;
-            gap: vars.$spacing-1;
-
-            .technicalPointTitle {
-                color: vars.$text-primary;
-            }
-
-            .technicalPointDescription {
-                color: vars.$text-secondary;
-            }
-        }
     }
+}
+
+.technicalPointContent {
+    display: flex;
+    flex-direction: column;
+    gap: vars.$spacing-1;
+}
+
+.technicalPointTitle {
+    color: vars.$text-primary;
+}
+
+.technicalPointDescription {
+    color: vars.$text-secondary;
 }
 
 .projectTechnologies {

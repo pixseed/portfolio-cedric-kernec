@@ -1,5 +1,8 @@
 import { useRef, type PointerEvent } from "react";
 
+const MIN_SWIPE_DISTANCE = 48;
+const HORIZONTAL_DOMINANCE_RATIO = 1.5;
+
 type UseSwipeNavigationOptions = {
   onPrevious: () => void;
   onNext: () => void;
@@ -80,8 +83,8 @@ export default function useSwipeNavigation({
 
     // Écarte les petits gestes et ceux principalement verticaux.
     if (
-      Math.abs(distanceX) < 48 ||
-      Math.abs(distanceX) <= Math.abs(distanceY) * 1.5
+      Math.abs(distanceX) < MIN_SWIPE_DISTANCE ||
+      Math.abs(distanceX) <= Math.abs(distanceY) * HORIZONTAL_DOMINANCE_RATIO
     ) {
       return;
     }

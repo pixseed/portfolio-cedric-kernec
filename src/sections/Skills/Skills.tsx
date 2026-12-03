@@ -1,30 +1,20 @@
-import { useState } from "react";
-import type { MouseEvent } from "react";
+import { useState, type MouseEvent } from "react";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 
-import Card from "../../components/Cards/Cards";
+import Card from "../../components/Card/Card";
 import TechnologyBadge from "../../components/TechnologyBadge/TechnologyBadge";
+
+import useScrollEdges from "../../hooks/useScrollEdges";
+import { getScrollBehavior } from "../../utils/getScrollBehavior";
+
 import { skillDomains } from "../../data/skillsData";
 import type { SkillDomainId } from "../../types/skills";
-import useScrollEdges from "../../hooks/useScrollEdges";
 
 import styles from "./skills.module.scss";
 
-/**
- * Choisit le défilement selon la préférence de mouvements.
- * La préférence est relue à chaque appel.
- */
-function getScrollBehavior(): ScrollBehavior {
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-
-  return prefersReducedMotion ? "instant" : "smooth";
-}
-
 export default function Skills() {
   // ===============================================================
-  // State
+  // States
   // ===============================================================
 
   const [activeDomain, setActiveDomain] = useState<SkillDomainId>("frontend");

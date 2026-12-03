@@ -2,7 +2,7 @@
 @use "../abstracts/mixins";
 
 /* ==========================================
- * Styles globaux
+ * Global styles
  * ========================================== */
 
 html {
@@ -46,7 +46,7 @@ a {
 }
 
 /* ==========================================
- * Styles Globals - TABLETTE
+ * Global styles - TABLET
  * ========================================== */
 
 @media (min-width: vars.$breakpoint-tablet) {
