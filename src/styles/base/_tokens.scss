@@ -1,6 +1,7 @@
 @use "../abstracts/variables" as vars;
 
 :root {
+    --breakpoint-tablet: #{vars.$breakpoint-tablet};
     --breakpoint-tablet-lg: #{vars.$breakpoint-tablet-lg};
     --breakpoint-desktop: #{vars.$breakpoint-desktop};
 

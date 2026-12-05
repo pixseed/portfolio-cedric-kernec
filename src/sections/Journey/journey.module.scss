@@ -195,12 +195,6 @@ $timeline-mobile-indent: vars.$spacing-8;
         height: $timeline-axis-width;
         background-color: var(--journey-color);
     }
-
-    &:target {
-        scroll-margin-block-start: calc(
-            vars.$header-navigation-bottom + vars.$spacing-6
-        );
-    }
 }
 
 .experience {

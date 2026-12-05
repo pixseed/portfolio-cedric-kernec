@@ -45,6 +45,12 @@ a {
     @include mixins.gradient-text(vars.$gradient-primary);
 }
 
+:target {
+    scroll-margin-block-start: calc(
+        vars.$header-navigation-bottom + vars.$spacing-1
+    );
+}
+
 /* ==========================================
  * Global styles - TABLET
  * ========================================== */

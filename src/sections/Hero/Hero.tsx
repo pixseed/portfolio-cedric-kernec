@@ -9,6 +9,7 @@ import ActionLink from "../../components/ActionLink/ActionLink";
 import SocialLink from "../../components/SocialLink/SocialLink";
 
 import { personalLinks } from "../../data/personalLinksData";
+import { requestSectionNavigation } from "../../utils/requestSectionNavigation";
 
 import avatar from "../../assets/images/mascot/hero-mascot.webp";
 import avatarMobile from "../../assets/images/mascot/hero-mascot-mobile.webp";
@@ -42,6 +43,7 @@ export default function Hero() {
             <ActionLink
               label="Me contacter"
               href="#contact"
+              onClick={() => requestSectionNavigation("contact")}
               variant="secondary"
               icon={ArrowRightIcon}
               iconPosition="right"
