@@ -49,22 +49,18 @@
 
 // Navigation
 .domainNavigationWrapper {
-    @include mixins.scroll-fade(
-        $direction: horizontal,
-        $color: vars.$background-primary,
-        $size: 172px
-    );
+    --navigation-fade-size: clamp(32px, 12vw, 172px);
+    --navigation-fade-left: 0px;
+    --navigation-fade-right: 0px;
+
+    position: relative;
 
     &.showLeftFade {
-        &::before {
-            opacity: 1;
-        }
+        --navigation-fade-left: var(--navigation-fade-size);
     }
 
     &.showRightFade {
-        &::after {
-            opacity: 1;
-        }
+        --navigation-fade-right: var(--navigation-fade-size);
     }
 }
 
@@ -100,6 +96,14 @@
     display: flex;
     overflow-x: auto;
     scrollbar-width: none;
+
+    mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        black var(--navigation-fade-left),
+        black calc(100% - var(--navigation-fade-right)),
+        transparent 100%
+    );
 
     &::-webkit-scrollbar {
         display: none;
@@ -232,17 +236,12 @@
     }
 
     // Navigation
-    .domainNavigationWrapper {
-        &::before,
-        &::after {
-            display: none;
-        }
-    }
-
     .domainNavigation {
         flex-direction: column;
         overflow-x: visible;
         gap: vars.$spacing-2;
+
+        mask-image: none;
 
         button {
             display: flex;

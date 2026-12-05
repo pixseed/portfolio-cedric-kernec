@@ -21,7 +21,7 @@ const ACTIVATION_LINE_RATIO = 0.4;
  * Cette valeur permet à la logique React de rester synchronisée
  * avec les changements de disposition définis dans les styles.
  */
-type NavigationLayout = "tablet" | "tablet-large" | "desktop";
+type NavigationLayout = "mobile" | "tablet" | "tablet-large" | "desktop";
 
 /**
  * Recherche un élément de navigation à partir de son identifiant.
@@ -73,7 +73,11 @@ function getNavigationLayout(): NavigationLayout {
     return "tablet-large";
   }
 
-  return "tablet";
+  if (getMediaQuery("--breakpoint-tablet").matches) {
+    return "tablet";
+  }
+
+  return "mobile";
 }
 
 export default function Navbar() {
@@ -138,6 +142,7 @@ export default function Navbar() {
     (item) =>
       item.tabletDropdown &&
       item.id === activeSection &&
+      navigationLayout !== "mobile" &&
       navigationLayout !== "desktop" &&
       (navigationLayout === "tablet" || !item.tabletOptional),
   );
@@ -334,6 +339,9 @@ export default function Navbar() {
    * de taille appliqués à l'état actif.
    */
   useEffect(() => {
+    // Le menu principal est masqué sur mobile : aucune mesure n'est nécessaire.
+    if (navigationLayout === "mobile") return;
+
     const menu = primaryMenuRef.current;
 
     if (!menu) return;
@@ -368,7 +376,7 @@ export default function Navbar() {
     return () => {
       resizeObserver.disconnect();
     };
-  }, [activeSection, isDropdownSectionActive]);
+  }, [activeSection, isDropdownSectionActive, navigationLayout]);
 
   /*
    * Positionne verticalement l'indicateur sur le lien actif
@@ -404,7 +412,7 @@ export default function Navbar() {
 
   /*
    * Synchronise la disposition de la navigation avec les breakpoints
-   * `tablet-lg` et `desktop`.
+   * `tablet`, `tablet-lg` et `desktop`.
    *
    * Lorsqu'un breakpoint est franchi, la disposition active est recalculée
    * afin que la logique React reste cohérente avec l'affichage défini en CSS.
@@ -412,6 +420,7 @@ export default function Navbar() {
    * Les écouteurs sont supprimés au démontage du composant.
    */
   useEffect(() => {
+    const mediaQueryTablet = getMediaQuery("--breakpoint-tablet");
     const mediaQueryTabletLarge = getMediaQuery("--breakpoint-tablet-lg");
     const mediaQueryDesktop = getMediaQuery("--breakpoint-desktop");
 
@@ -419,10 +428,12 @@ export default function Navbar() {
       setNavigationLayout(getNavigationLayout());
     }
 
+    mediaQueryTablet.addEventListener("change", handleMediaQueryChange);
     mediaQueryTabletLarge.addEventListener("change", handleMediaQueryChange);
     mediaQueryDesktop.addEventListener("change", handleMediaQueryChange);
 
     return () => {
+      mediaQueryTablet.removeEventListener("change", handleMediaQueryChange);
       mediaQueryTabletLarge.removeEventListener(
         "change",
         handleMediaQueryChange,
@@ -581,6 +592,8 @@ export default function Navbar() {
                 <img
                   src={pixseedLeafIcon}
                   alt=""
+                  width={96}
+                  height={64}
                   className={styles.pixseedLeafIcon}
                 />
                 <span>{item.label}</span>
@@ -648,6 +661,8 @@ export default function Navbar() {
                   <img
                     src={pixseedLeafIcon}
                     alt=""
+                    width={96}
+                    height={64}
                     className={styles.pixseedLeafIcon}
                   />
                   <span>{item.label}</span>

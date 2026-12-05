@@ -168,6 +168,7 @@ export default function Skills() {
                 alt=""
                 width={1536}
                 height={1024}
+                loading="lazy"
                 aria-hidden="true"
                 className={styles.domainIllustration}
               />

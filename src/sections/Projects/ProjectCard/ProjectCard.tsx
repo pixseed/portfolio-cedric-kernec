@@ -80,6 +80,7 @@ export default function ProjectCard(props: ProjectCardProps) {
             alt={project.illustration.alt}
             width={project.illustration.width}
             height={project.illustration.height}
+            loading="lazy"
           />
         </div>
 
