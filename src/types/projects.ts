@@ -36,7 +36,7 @@ export type ProjectTechnicalPoint = {
 
 export type Project = {
   id: ProjectId;
-  category: ProjectCategory;
+  categories: ProjectCategory[];
   categoryLabel: string;
   title: string;
 

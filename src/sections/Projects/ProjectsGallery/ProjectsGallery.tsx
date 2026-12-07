@@ -57,7 +57,7 @@ export default function ProjectsGallery({
    * Retourne tous les projets si aucune catégorie n'est sélectionnée.
    */
   const filteredProjects = projects.filter((project) => {
-    return selectedCategory === null || selectedCategory === project.category;
+    return selectedCategory === null || project.categories.includes(selectedCategory);
   });
 
   /*
@@ -66,7 +66,9 @@ export default function ProjectsGallery({
    */
   const categoryCounts = projects.reduce(
     (counts, project) => {
-      counts[project.category]++;
+      project.categories.forEach((category) => {
+        counts[category]++;
+      });
       return counts;
     },
     Object.fromEntries(
