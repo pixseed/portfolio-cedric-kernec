@@ -67,7 +67,9 @@ export default function Projects() {
    */
   const navigableProjects =
     isGalleryOpen && galleryCategory !== null
-      ? projects.filter((project) => project.category === galleryCategory)
+      ? projects.filter((project) =>
+          project.categories.includes(galleryCategory),
+        )
       : projects;
 
   /*

@@ -56,7 +56,7 @@ import klaxonAdminAgencies from "../assets/images/projects/touche-pas-au-klaxon/
 export const projects: Project[] = [
   {
     id: "project1",
-    category: "conception",
+    categories: ["conception"],
     categoryLabel: "Planification & architecture",
     title: "La Socketterie",
     illustration: {
@@ -153,7 +153,7 @@ export const projects: Project[] = [
   },
   {
     id: "project2",
-    category: "fullstack",
+    categories: ["fullstack", "frontend", "backend"],
     categoryLabel: "Full-stack",
     title: "Trouve ton artisan",
     introduction:
@@ -252,7 +252,7 @@ export const projects: Project[] = [
   },
   {
     id: "project3",
-    category: "backend",
+    categories: ["backend", "frontend"],
     categoryLabel: "Back-end / API",
     title: "Port de plaisance Russell",
     introduction:
@@ -350,7 +350,7 @@ export const projects: Project[] = [
   },
   {
     id: "project4",
-    category: "backend",
+    categories: ["backend"],
     categoryLabel: "Base de données",
     title: "Tifosi",
     introduction:
@@ -421,7 +421,7 @@ export const projects: Project[] = [
   },
   {
     id: "project5",
-    category: "frontend",
+    categories: ["frontend"],
     categoryLabel: "Front-end",
     title: "Portfolio React",
     introduction:
@@ -519,7 +519,7 @@ export const projects: Project[] = [
   },
   {
     id: "project6",
-    category: "fullstack",
+    categories: ["fullstack", "frontend", "backend"],
     categoryLabel: "Full-stack / PHP",
     title: "Touche pas au klaxon",
     introduction:
