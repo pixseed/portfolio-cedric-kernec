@@ -3,7 +3,7 @@ import nodemailer from "nodemailer";
 import {
   contactFieldLimits,
   contactEmailPattern,
-} from "../shared/contactValidation.ts";
+} from "../shared/contactValidation.js";
 
 /**
  * Point d'entrée serveur du formulaire de contact.
