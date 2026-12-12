@@ -11,8 +11,7 @@ import SocialLink from "../../components/SocialLink/SocialLink";
 import { personalLinks } from "../../data/personalLinksData";
 import { requestSectionNavigation } from "../../utils/requestSectionNavigation";
 
-import avatar from "../../assets/images/mascot/hero-mascot.webp";
-import avatarMobile from "../../assets/images/mascot/hero-mascot-mobile.webp";
+import portrait from "../../assets/images/portrait-cedric.png";
 
 import styles from "./hero.module.scss";
 
@@ -65,12 +64,10 @@ export default function Hero() {
 
         <div className={styles.avatar} data-intro-layer="hero-avatar">
           <img
-            src={avatar}
-            srcSet={`${avatarMobile} 900w, ${avatar} 1536w`}
-            sizes="(min-width: 1024px) 960px, (min-width: 560px) 624px, min(546px, 130vw)"
+            src={portrait}
             alt=""
-            width={1536}
-            height={1024}
+            width={966}
+            height={1628}
             fetchPriority="high"
           />
 
